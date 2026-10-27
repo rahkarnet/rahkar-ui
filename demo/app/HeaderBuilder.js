@@ -33,7 +33,10 @@ import {
 } from '../../src/builder';
 import { INITIAL, ROWS, WIDGETS, freeKey, zoneId } from './config';
 
-/** ناحیه را از شناسه‌اش پیدا می‌کند: «main.start» → `[ 'main', 'start' ]`. */
+/**
+ * ناحیه را از شناسه‌اش پیدا می‌کند: «main.start» → `[ 'main', 'start' ]`.
+ * @param id
+ */
 const split = ( id ) => id.split( '.' );
 
 export default function HeaderBuilder() {
@@ -58,7 +61,12 @@ export default function HeaderBuilder() {
 		[ config ]
 	);
 
-	/** جایگزینی آیتم‌های یک ناحیه. */
+	/**
+	 * جایگزینی آیتم‌های یک ناحیه.
+	 * @param draft
+	 * @param id
+	 * @param items
+	 */
 	const setZone = ( draft, id, items ) => {
 		const [ row, zone ] = split( id );
 		draft[ row ] = {
@@ -67,48 +75,47 @@ export default function HeaderBuilder() {
 		};
 	};
 
-	const onMove = useCallback(
-		( { item, from, to } ) => {
-			setConfig( ( prev ) => {
-				const draft = { ...prev };
+	const onMove = useCallback( ( { item, from, to } ) => {
+		setConfig( ( prev ) => {
+			const draft = { ...prev };
 
-				if ( from.zone === to.zone ) {
-					setZone(
-						draft,
-						from.zone,
-						moveWithin(
-							prev[ split( from.zone )[ 0 ] ].zones[
-								split( from.zone )[ 1 ]
-							],
-							from.index,
-							to.index
-						)
-					);
-				} else {
-					const source = prev[ split( from.zone )[ 0 ] ].zones[
+			if ( from.zone === to.zone ) {
+				setZone(
+					draft,
+					from.zone,
+					moveWithin(
+						prev[ split( from.zone )[ 0 ] ].zones[
+							split( from.zone )[ 1 ]
+						],
+						from.index,
+						to.index
+					)
+				);
+			} else {
+				const source =
+					prev[ split( from.zone )[ 0 ] ].zones[
 						split( from.zone )[ 1 ]
 					];
-					const target = prev[ split( to.zone )[ 0 ] ].zones[
+				const target =
+					prev[ split( to.zone )[ 0 ] ].zones[
 						split( to.zone )[ 1 ]
 					];
 
-					setZone( draft, from.zone, removeAt( source, from.index ) );
+				setZone( draft, from.zone, removeAt( source, from.index ) );
 
-					// ناحیهٔ مقصد ممکن است همین کلید را داشته باشد
-					const moved = {
-						...item,
-						key: freeKey( target, item.key ),
-					};
-					setZone( draft, to.zone, insertAt( target, moved, to.index ) );
-				}
+				// ناحیهٔ مقصد ممکن است همین کلید را داشته باشد
+				const moved = {
+					...item,
+					key: freeKey( target, item.key ),
+				};
+				setZone( draft, to.zone, insertAt( target, moved, to.index ) );
+			}
 
-				return draft;
-			} );
+			return draft;
+		} );
 
-			note( `جابه‌جایی «${ item.label }» → ${ to.zone } [${ to.index }]` );
-		},
-		[]
-	);
+		note( `جابه‌جایی «${ item.label }» → ${ to.zone } [${ to.index }]` );
+	}, [] );
 
 	const onAdd = useCallback( ( { item, to } ) => {
 		setConfig( ( prev ) => {
@@ -135,7 +142,12 @@ export default function HeaderBuilder() {
 		note( `«${ item.label }» بیرون از ناحیه رها شد — دست‌نخورده ماند` );
 	}, [] );
 
-	/** حذف صریح با دکمهٔ × */
+	/**
+	 * حذف صریح با دکمهٔ ×
+	 * @param id
+	 * @param index
+	 * @param item
+	 */
 	const remove = ( id, index, item ) => {
 		setConfig( ( prev ) => {
 			const draft = { ...prev };
@@ -333,8 +345,8 @@ export default function HeaderBuilder() {
 						</ul>
 					) : (
 						<p className="demo-app__hint">
-							یک ویجت را بکشید، یا با Tab روی دستگیره بروید و
-							کلید فاصله را بزنید.
+							یک ویجت را بکشید، یا با Tab روی دستگیره بروید و کلید
+							فاصله را بزنید.
 						</p>
 					) }
 				</Panel>

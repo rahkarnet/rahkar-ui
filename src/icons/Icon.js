@@ -113,4 +113,11 @@ export const ICON_NAMES = [
 	'cart',
 	'phone',
 	'type',
+
+	/* فرم‌ساز */
+	'form',
+	'star',
+	'smile',
+	'message',
+	'filter',
 ];

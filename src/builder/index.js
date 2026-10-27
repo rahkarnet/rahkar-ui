@@ -26,5 +26,8 @@ export { default as BuilderLayout } from './components/BuilderLayout';
 export { default as SaveBar } from './components/SaveBar';
 export { default as ItemPicker } from './components/ItemPicker';
 
+/* فرم‌های تکرارشونده */
+export { default as Repeater } from './components/Repeater';
+
 export { dndId, moveWithin, insertAt, removeAt } from './utils';
 export { useDragHandle, useMoveMenu } from './context';

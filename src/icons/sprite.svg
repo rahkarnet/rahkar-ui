@@ -261,4 +261,33 @@
 		<path d="M8.5 19.5H15.5" />
 	</symbol>
 
+	<!-- فرم‌ساز -->
+	<symbol id="rk-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">
+		<rect x="4.5" y="3.5" width="15" height="17" />
+		<path d="M8 8H16" />
+		<path d="M8 12H16" />
+		<path d="M8 16H12.5" />
+	</symbol>
+
+	<symbol id="rk-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">
+		<path d="M12 3.5L14.6 9L20.5 9.6L16.1 13.6L17.3 19.5L12 16.5L6.7 19.5L7.9 13.6L3.5 9.6L9.4 9Z" />
+	</symbol>
+
+	<symbol id="rk-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">
+		<circle cx="12" cy="12" r="8.5" />
+		<path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" />
+		<path d="M9 9.5V10" />
+		<path d="M15 9.5V10" />
+	</symbol>
+
+	<symbol id="rk-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">
+		<path d="M3.5 4.5H20.5V16.5H11L6.5 20V16.5H3.5Z" />
+		<path d="M7.5 9H16.5" />
+		<path d="M7.5 12.5H13" />
+	</symbol>
+
+	<symbol id="rk-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">
+		<path d="M3.5 4.5H20.5L14 12.5V19.5L10 17.5V12.5Z" />
+	</symbol>
+
 </svg>

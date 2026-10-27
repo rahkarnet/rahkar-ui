@@ -1,0 +1,94 @@
+/**
+ * Repeater — فهرست ردیف‌های قابل‌ویرایش
+ *
+ * ناحیهٔ زیرش همان `rk-zone` بوم است؛ اینجا قاب و حاشیه‌اش برداشته می‌شود
+ * چون فهرست گزینه داخل بازرس است و قاب دوم فقط شلوغ می‌کند.
+ */
+
+.rk-repeater {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rk-space-1);
+}
+
+.rk-repeater .rk-zone {
+	min-height: 0;
+	padding: var(--rk-space-0);
+	background: none;
+	border: 0;
+}
+
+.rk-repeater .rk-zone__items {
+	gap: var(--rk-space-05);
+}
+
+.rk-repeater__row {
+	display: flex;
+	align-items: center;
+	gap: var(--rk-space-05);
+	padding: var(--rk-space-05);
+	background-color: var(--rk-color-surface);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-md);
+}
+
+.rk-repeater__row.is-dragging {
+	opacity: 0.4;
+}
+
+.rk-repeater__grip,
+.rk-repeater__remove {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: var(--rk-control-height-sm);
+	height: var(--rk-control-height-sm);
+	padding: var(--rk-space-0);
+	color: var(--rk-color-text-muted);
+	background: none;
+	border: 0;
+	border-radius: var(--rk-radius-sm);
+}
+
+.rk-repeater__grip {
+	cursor: grab;
+	touch-action: none;
+}
+
+.rk-repeater__remove {
+	cursor: pointer;
+}
+
+.rk-repeater__remove:hover {
+	color: var(--rk-color-error);
+	background-color: var(--rk-color-error-bg);
+}
+
+.rk-repeater__grip:focus-visible,
+.rk-repeater__remove:focus-visible {
+	outline: none;
+	box-shadow: var(--rk-shadow-focus);
+}
+
+.rk-repeater__body {
+	display: flex;
+	flex: 1 1 auto;
+	gap: var(--rk-space-05);
+	min-width: 0;
+}
+
+.rk-repeater__body > * {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.rk-repeater__empty {
+	margin: var(--rk-space-0);
+	font-size: var(--rk-font-size-xs);
+	color: var(--rk-color-text-muted);
+}
+
+.rk-repeater__add {
+	align-self: flex-start;
+}

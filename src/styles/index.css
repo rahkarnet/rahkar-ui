@@ -20,6 +20,8 @@
 @import "../components/OtpInput/otp-input.css";
 @import "../components/Select/select.css";
 @import "../components/Toggle/toggle.css";
+@import "../components/Checkbox/checkbox.css";
+@import "../components/ChoiceCards/choice-cards.css";
 @import "../components/FormRow/form-row.css";
 @import "../components/SegmentedControl/segmented-control.css";
 @import "../components/RangeField/range-field.css";
@@ -44,3 +46,4 @@
 @import "../components/EmptyState/empty-state.css";
 @import "../components/CodeBlock/code-block.css";
 @import "../components/Tooltip/tooltip.css";
+@import "../components/Toast/toast.css";

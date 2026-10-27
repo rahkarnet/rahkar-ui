@@ -1,0 +1,78 @@
+/**
+ * Toast — پیام کوتاه شناور
+ *
+ * پایین و سمت شروع (در راست‌به‌چپ: راست)، بالای همه‌چیز جز مودال. ناحیه
+ * خودش رویداد موس نمی‌گیرد تا روی محتوای زیرش را نبندد؛ فقط خود توست‌ها.
+ */
+
+.rk-toasts {
+	position: fixed;
+	inset-block-end: var(--rk-space-3);
+	inset-inline-start: var(--rk-space-3);
+	z-index: var(--rk-z-toast);
+	display: flex;
+	flex-direction: column;
+	gap: var(--rk-space-1);
+	max-width: min(24rem, calc(100vw - var(--rk-space-6)));
+	pointer-events: none;
+}
+
+.rk-toast {
+	display: flex;
+	align-items: center;
+	gap: var(--rk-space-1);
+	padding: var(--rk-space-1) var(--rk-space-15);
+	font-size: var(--rk-font-size-sm);
+	line-height: var(--rk-line-height-normal);
+	color: var(--rk-color-text-inverse);
+	background-color: var(--rk-color-neutral-900);
+	border-radius: var(--rk-radius-md);
+	box-shadow: var(--rk-shadow-lg);
+	pointer-events: auto;
+	animation: rk-toast-in var(--rk-duration-normal) var(--rk-easing);
+}
+
+.rk-toast--success .rk-icon {
+	color: var(--rk-color-brand-300);
+}
+
+.rk-toast--error {
+	background-color: var(--rk-color-error);
+}
+
+.rk-toast--warning .rk-icon {
+	color: var(--rk-color-warning-border);
+}
+
+.rk-toast__message {
+	flex: 1 1 auto;
+}
+
+.rk-toast__close {
+	display: inline-flex;
+	padding: var(--rk-space-025);
+	color: inherit;
+	background: none;
+	border: 0;
+	border-radius: var(--rk-radius-sm);
+	opacity: 0.7;
+	cursor: pointer;
+}
+
+.rk-toast__close:hover,
+.rk-toast__close:focus-visible {
+	opacity: 1;
+}
+
+.rk-toast__close:focus-visible {
+	outline: none;
+	box-shadow: var(--rk-shadow-focus);
+}
+
+@keyframes rk-toast-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(var(--rk-space-1));
+	}
+}

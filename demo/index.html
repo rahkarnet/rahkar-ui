@@ -1401,6 +1401,49 @@
 		</form>
 	</section>
 
+	<!-- ================= چک‌باکس، کارت انتخابی، توست ================= -->
+	<section class="demo-section">
+		<h2>چک‌باکس، کارت انتخابی و توست</h2>
+		<p class="demo-note">چک‌باکس برای انتخاب از چند مورد است و سوییچ برای روشن/خاموش. کارت انتخابی وقتی است که هر گزینه یک جمله توضیح لازم دارد. توست خبر کوتاهِ پس از یک کار است و چند ثانیه بعد می‌رود.</p>
+		<div class="demo-panel">
+			<div class="demo-row">
+				<span class="demo-label">چک‌باکس</span>
+				<div class="rk-checkbox">
+					<span class="rk-checkbox__box">
+						<input id="demo-cb1" type="checkbox" class="rk-checkbox__input" checked>
+						<svg class="rk-checkbox__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="rk-checkbox__tick" d="M3.5 8.5l3 3 6-7" /><path class="rk-checkbox__dash" d="M4 8h8" /></svg>
+					</span>
+					<span class="rk-checkbox__text">
+						<label class="rk-checkbox__label" for="demo-cb1">پر کردن این فیلد اجباری است</label>
+						<span class="rk-checkbox__help">بدون آن فرم ثبت نمی‌شود.</span>
+					</span>
+				</div>
+			</div>
+			<div class="demo-row">
+				<span class="demo-label">کارت انتخابی</span>
+				<div class="rk-choices" role="radiogroup" aria-label="قالب فرم" style="flex:1">
+					<label class="rk-choice" for="demo-ch1">
+						<input id="demo-ch1" type="radio" name="demo-ch" class="rk-choice__input">
+						<span class="rk-choice__body"><span class="rk-choice__label">فرم خالی</span><span class="rk-choice__description">از صفر، فیلد به فیلد.</span></span>
+						<span class="rk-choice__check" aria-hidden="true"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-check" /></svg></span>
+					</label>
+					<label class="rk-choice is-selected" for="demo-ch2">
+						<input id="demo-ch2" type="radio" name="demo-ch" class="rk-choice__input" checked>
+						<span class="rk-choice__body"><span class="rk-choice__label">رضایت مشتری <span class="rk-choice__badge">پیشنهادی</span></span><span class="rk-choice__description">یک سؤال در هر کارت، با ایموجی، ستاره و NPS.</span></span>
+						<span class="rk-choice__check" aria-hidden="true"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-check" /></svg></span>
+					</label>
+				</div>
+			</div>
+			<div class="demo-row">
+				<span class="demo-label">توست</span>
+				<div class="rk-toasts" role="status" aria-live="polite" style="position:static">
+					<div class="rk-toast rk-toast--success"><span class="rk-toast__message">فرم ذخیره شد</span></div>
+					<div class="rk-toast rk-toast--error"><span class="rk-toast__message">ذخیره نشد. اتصال را بررسی کنید.</span></div>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<!-- ================= مودال ================= -->
 	<section class="demo-section">
 		<h2>مودال</h2>

@@ -167,6 +167,8 @@ module.exports = {
 | `NumberField` | `TextControl` | `min`، `max`، `step`، `unit`، `showRange`، `isFullWidth`، `error` |
 | `Select` | `BaseControl` | `options` (آرایه یا نگاشت)، `value`، `onChange`، `size`، `auto`، `error` |
 | `Toggle` | `FormToggle` | `checked`، `onChange`، `label`، `help`، `reverse`، `showState` |
+| `Checkbox` | — | `checked`، `indeterminate`، `onChange`، `label`، `help`، `disabled` |
+| `ChoiceCards` | — | `label`، `options` (`value`، `label`، `description`، `icon`، `badge`)، `value`، `onChange`، `minWidth` |
 | `FormRow` | — | `label`، `htmlFor`، `help`، `error`، `required`، `stacked` |
 | `OtpInput` | — | `length`، `value`، `onChange`، `onComplete`، `error`، `isBusy`، `masked`، `webOtp` |
 | `SegmentedControl` | — | `options`، `value`، `onChange`، `size`، `iconOnly`، `isFullWidth` |
@@ -201,6 +203,7 @@ module.exports = {
 | `EmptyState` | — | `icon`، `title`، `description`، `actions`، `inset` |
 | `CodeBlock` | — | `label`، `value`، `light`، `inline` |
 | `Tooltip` | — | `text`، `shortcut`، `placement`، `disabled` |
+| `ToastProvider` / `useToast` | — | `max`؛ `toast( message, { tone, duration } )` |
 
 کامپوننت‌ها از پایه بازنویسی نشده‌اند؛ فقط لایهٔ ظاهری‌شان با توکن‌ها عوض شده تا
 رفتار دسترس‌پذیری و مدیریت فوکوسِ خود وردپرس دست‌نخورده بماند.

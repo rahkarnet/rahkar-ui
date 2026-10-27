@@ -15,6 +15,8 @@ export { default as NumberField } from './components/NumberField';
 export { default as OtpInput } from './components/OtpInput';
 export { default as Select } from './components/Select';
 export { default as Toggle } from './components/Toggle';
+export { default as Checkbox } from './components/Checkbox';
+export { default as ChoiceCards } from './components/ChoiceCards';
 export { default as FormRow } from './components/FormRow';
 export { default as SegmentedControl } from './components/SegmentedControl';
 export { default as RangeField } from './components/RangeField';
@@ -47,6 +49,7 @@ export { default as StatTile } from './components/StatTile';
 export { default as EmptyState } from './components/EmptyState';
 export { default as CodeBlock } from './components/CodeBlock';
 export { default as Tooltip } from './components/Tooltip';
+export { ToastProvider, useToast } from './components/Toast';
 
 export {
 	default as Icon,
@@ -66,4 +69,4 @@ export { default as attachFormGuard } from './utils/formGuard';
 export { default as attachOtpInput } from './utils/otpInput';
 
 /** نسخهٔ پکیج — باید با `package.json` و ثابت PHP یکی بماند. */
-export const VERSION = '0.7.1';
+export const VERSION = '0.8.0';
