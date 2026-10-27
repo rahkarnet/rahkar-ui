@@ -61,6 +61,29 @@ if ( ! class_exists( 'Rahkar_UI' ) ) :
 		const GUARD_HANDLE = 'rahkar-ui-form-guard';
 
 		/**
+		 * شناسهٔ ورود کد یک‌بارمصرف — همان استدلال GUARD_HANDLE، برای صفحهٔ
+		 * ورود پیامکی: یک صفحهٔ پیش از احراز هویت که مشتری فروشگاه می‌بیند،
+		 * نه ادمین، و نباید رانتایم وردپرس را بکشد.
+		 */
+		const OTP_HANDLE = 'rahkar-ui-otp-input';
+
+		/**
+		 * شناسهٔ لایهٔ بیلدر — بوم ویرایش (سربرگ‌ساز، صفحه‌محصول‌ساز).
+		 *
+		 * برخلاف دو شناسهٔ بالا، این یکی عمداً **وابسته** است: به `rahkar-ui`
+		 * نیاز دارد و همین وابستگی را هم در `build/builder.asset.php` اعلام
+		 * می‌کند. دلیل جدا بودنش وزن است نه استقلال — `@dnd-kit` حدود ۴۰
+		 * کیلوبایت است و صفحه‌ای که فقط تنظیمات دارد نباید هزینه‌اش را بدهد.
+		 */
+		const BUILDER_HANDLE = 'rahkar-ui-builder';
+
+		/**
+		 * شناسهٔ استایل لایهٔ بیلدر — جدا از اسکریپتش، چون وردپرس استایل و
+		 * اسکریپت را در دو صف جدا نگه می‌دارد.
+		 */
+		const BUILDER_STYLE_HANDLE = 'rahkar-ui-builder-style';
+
+		/**
 		 * ثبت یک نسخه از دیزاین سیستم.
 		 *
 		 * این را در فایل اصلی پلاگین (یا روی قلاب plugins_loaded) صدا بزنید.
@@ -196,26 +219,47 @@ if ( ! class_exists( 'Rahkar_UI' ) ) :
 				wp_set_script_translations( self::HANDLE, 'rahkar-ui' );
 			}
 
-			// نگهبان فرم، جدا و بدون وابستگی. عمداً `rahkar-ui` را به‌عنوان
-			// وابستگی اعلام نمی‌کند — اگر می‌کرد، همان باری که می‌خواستیم از
-			// دوشش برداریم دوباره روی دوشش می‌افتاد.
-			$guard_asset = $ui['path'] . 'build/form-guard.asset.php';
+			// نگهبان فرم و ورودی OTP — هرکدام جدا و بدون وابستگی. عمداً
+			// `rahkar-ui` را به‌عنوان وابستگی اعلام نمی‌کنند؛ اگر می‌کردند،
+			// همان باری که می‌خواستیم از دوششان برداریم دوباره برمی‌گشت.
+			self::register_standalone_script( self::GUARD_HANDLE, 'form-guard', $ui );
+			self::register_standalone_script( self::OTP_HANDLE, 'otp-input', $ui );
 
-			if ( file_exists( $ui['path'] . 'build/form-guard.js' ) ) {
-				$guard = file_exists( $guard_asset )
-					? require $guard_asset
+			/*
+			 * لایهٔ بیلدر.
+			 *
+			 * وابستگی‌هایش از `builder.asset.php` خوانده می‌شود و خودِ
+			 * `rahkar-ui` در آن هست — پس وردپرس ترتیب لود را تضمین می‌کند و
+			 * اسکریپت بیلدر هیچ‌وقت پیش از دیزاین سیستم اجرا نمی‌شود.
+			 *
+			 * اینجا `register_standalone_script` به کار نمی‌آید: آن تابع برای
+			 * entry های بی‌وابستگی است و استایل هم ثبت نمی‌کند.
+			 */
+			if ( file_exists( $ui['path'] . 'build/builder.js' ) ) {
+				$builder_asset_file = $ui['path'] . 'build/builder.asset.php';
+				$builder_asset      = file_exists( $builder_asset_file )
+					? require $builder_asset_file
 					: array(
-						'dependencies' => array(),
+						'dependencies' => array( self::HANDLE ),
 						'version'      => $ui['version'],
 					);
 
 				wp_register_script(
-					self::GUARD_HANDLE,
-					$ui['url'] . 'build/form-guard.js',
-					$guard['dependencies'],
-					$guard['version'],
+					self::BUILDER_HANDLE,
+					$ui['url'] . 'build/builder.js',
+					$builder_asset['dependencies'],
+					$builder_asset['version'],
 					true
 				);
+
+				if ( file_exists( $ui['path'] . 'build/builder.css' ) ) {
+					wp_register_style(
+						self::BUILDER_STYLE_HANDLE,
+						$ui['url'] . 'build/builder.css',
+						array( self::HANDLE ),
+						$builder_asset['version']
+					);
+				}
 			}
 
 			// فونت وزیرمتن فقط اگر فایلش واقعاً کنار پکیج باشد ثبت می‌شود؛
@@ -230,6 +274,42 @@ if ( ! class_exists( 'Rahkar_UI' ) ) :
 			}
 
 			return true;
+		}
+
+		/**
+		 * ثبت یک entry مستقل و بدون وابستگی (form-guard، otp-input، …).
+		 *
+		 * اگر فایلش ساخته نشده باشد (نسخهٔ قدیمی‌تر پکیج که هنوز این entry را
+		 * نداشت) بی‌سروصدا رد می‌شود؛ صدا زدن enqueue آن بعداً به همین دلیل
+		 * false برمی‌گرداند.
+		 *
+		 * @param string $handle    شناسهٔ اسکریپت در وردپرس.
+		 * @param string $entry     نام entry در پوشهٔ build (بدون پسوند).
+		 * @param array  $ui        کاندیدای برندهٔ resolve().
+		 * @return void
+		 */
+		private static function register_standalone_script( $handle, $entry, array $ui ) {
+			$file = $ui['path'] . "build/{$entry}.js";
+
+			if ( ! file_exists( $file ) ) {
+				return;
+			}
+
+			$asset_file = $ui['path'] . "build/{$entry}.asset.php";
+			$asset      = file_exists( $asset_file )
+				? require $asset_file
+				: array(
+					'dependencies' => array(),
+					'version'      => $ui['version'],
+				);
+
+			wp_register_script(
+				$handle,
+				$ui['url'] . "build/{$entry}.js",
+				$asset['dependencies'],
+				$asset['version'],
+				true
+			);
 		}
 
 		/**
@@ -260,6 +340,72 @@ if ( ! class_exists( 'Rahkar_UI' ) ) :
 		 *
 		 * @return bool موفق بود یا نه.
 		 */
+		/**
+		 * enqueue لایهٔ بیلدر — بوم ویرایش.
+		 *
+		 * خودِ دیزاین سیستم را هم می‌آورد، چون `builder.asset.php` آن را
+		 * به‌عنوان وابستگی اعلام کرده. پس صدا زدن `enqueue()` جداگانه لازم
+		 * نیست، هرچند بی‌ضرر است.
+		 *
+		 * `false` برمی‌گرداند اگر نسخهٔ برندهٔ دیزاین سیستم این لایه را
+		 * نداشته باشد (نسخهٔ پیش از ۰٫۶٫۰). مصرف‌کننده باید همین را بررسی
+		 * کند و اگر false بود، صفحه‌اش را رندر نکند — وگرنه یک `<div>` خالی
+		 * به کاربر نشان می‌دهد و هیچ خطایی هم در کار نیست.
+		 *
+		 * ⚠ ولی روی این متد حساب نکنید.
+		 *
+		 * این متد در ۰٫۶٫۰ اضافه شد و کلاس بالای فایل داخل `class_exists()`
+		 * است. پلاگین‌ها پیش از قالب لود می‌شوند، پس هر محصولی که کپیِ
+		 * **قدیمی‌تری** از این فایل را زودتر include کند، تعریف کلاسش برندهٔ
+		 * کل درخواست می‌شود — حتی اگر قالب نسخهٔ خیلی تازه‌تری داشته باشد.
+		 *
+		 * مسابقهٔ نسخه فقط برای **فایل‌ها** حل شده: `resolve()` بالاترین نسخهٔ
+		 * ثبت‌شده را برمی‌دارد و همهٔ دارایی‌ها از همان پوشه سرو می‌شوند. یعنی
+		 * `build/builder.js` تازه روی دیسک هست و قابل دسترس است، ولی متدی که
+		 * بعد از آن کپیِ قدیمی اضافه شده، اصلاً وجود ندارد.
+		 *
+		 * یک بار واقعاً اتفاق افتاد: پلاگین `rahkar-wp` نسخهٔ ۰٫۳٫۱ را داشت و
+		 * قالب ۰٫۷٫۰ را؛ فایل‌ها ۰٫۷٫۰ بودند و کلاس ۰٫۳٫۱، و
+		 * `method_exists( 'Rahkar_UI', 'enqueue_builder' )` خطا نمی‌داد —
+		 * فقط false بود و صفحه بالا نمی‌آمد.
+		 *
+		 * **قاعده برای مصرف‌کننده:** فقط به سطح منجمد v1 تکیه کنید —
+		 * `register()`، `resolve()`، `enqueue()`، `handle()`، `version()` و
+		 * شکل `$GLOBALS['rahkar_ui_loaded']`. برای لایهٔ بیلدر، `resolve()` را
+		 * صدا بزنید و خودتان از روی `path`/`url` برنده ثبت و enqueue کنید.
+		 * نمونهٔ کامل در `inc/header-builder/admin.php` قالب راهکارتم.
+		 *
+		 * @return bool آیا لایهٔ بیلدر در صف نشست.
+		 */
+		public static function enqueue_builder() {
+			if ( ! self::register_assets() ) {
+				return false;
+			}
+
+			if ( ! wp_script_is( self::BUILDER_HANDLE, 'registered' ) ) {
+				return false;
+			}
+
+			self::enqueue();
+
+			wp_enqueue_script( self::BUILDER_HANDLE );
+
+			if ( wp_style_is( self::BUILDER_STYLE_HANDLE, 'registered' ) ) {
+				wp_enqueue_style( self::BUILDER_STYLE_HANDLE );
+			}
+
+			return true;
+		}
+
+		/**
+		 * شناسهٔ اسکریپت لایهٔ بیلدر — برای اعلام وابستگی در اسکریپت خودتان.
+		 *
+		 * @return string
+		 */
+		public static function builder_handle() {
+			return self::BUILDER_HANDLE;
+		}
+
 		public static function enqueue_form_guard() {
 			if ( ! self::register_assets() ) {
 				return false;
@@ -270,6 +416,29 @@ if ( ! class_exists( 'Rahkar_UI' ) ) :
 			}
 
 			wp_enqueue_script( self::GUARD_HANDLE );
+
+			return true;
+		}
+
+		/**
+		 * enqueue کردن فقط ورودی OTP، بدون کل دیزاین سیستم.
+		 *
+		 * برای صفحهٔ ورود پیامکی — یک صفحهٔ مشتری‌محور و پیش از احراز هویت که
+		 * نباید رانتایم وردپرس را بکشد. استایلش («rk-otp*») از `enqueue()`
+		 * اصلی می‌آید؛ اگر فقط CSS را جداگانه بار می‌کنید، همان کلاس‌ها کافی‌اند.
+		 *
+		 * @return bool موفق بود یا نه.
+		 */
+		public static function enqueue_otp_input() {
+			if ( ! self::register_assets() ) {
+				return false;
+			}
+
+			if ( ! wp_script_is( self::OTP_HANDLE, 'registered' ) ) {
+				return false;
+			}
+
+			wp_enqueue_script( self::OTP_HANDLE );
 
 			return true;
 		}
@@ -290,6 +459,15 @@ if ( ! class_exists( 'Rahkar_UI' ) ) :
 		 */
 		public static function guard_handle() {
 			return self::GUARD_HANDLE;
+		}
+
+		/**
+		 * شناسهٔ ورودی OTP.
+		 *
+		 * @return string
+		 */
+		public static function otp_handle() {
+			return self::OTP_HANDLE;
 		}
 
 		/**

@@ -17,9 +17,13 @@
 @import "../components/TextField/text-field.css";
 @import "../components/Textarea/textarea.css";
 @import "../components/NumberField/number-field.css";
+@import "../components/OtpInput/otp-input.css";
 @import "../components/Select/select.css";
 @import "../components/Toggle/toggle.css";
 @import "../components/FormRow/form-row.css";
+@import "../components/SegmentedControl/segmented-control.css";
+@import "../components/RangeField/range-field.css";
+@import "../components/ColorField/color-field.css";
 
 /* ظرف‌ها */
 @import "../components/Card/card.css";
@@ -32,9 +36,11 @@
 @import "../components/Toolbar/toolbar.css";
 @import "../components/Tabs/tabs.css";
 @import "../components/VerticalTabs/vertical-tabs.css";
+@import "../components/DropdownMenu/dropdown-menu.css";
 
 /* بازخورد */
 @import "../components/Notice/notice.css";
 @import "../components/StatTile/stat-tile.css";
 @import "../components/EmptyState/empty-state.css";
 @import "../components/CodeBlock/code-block.css";
+@import "../components/Tooltip/tooltip.css";

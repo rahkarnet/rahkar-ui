@@ -28,6 +28,18 @@
 	color: var(--rk-color-text);
 }
 
+/*
+ * ویژه‌بودن `.rk-notice.rk-notice` (۰٬۲٬۰) از `[hidden]` مرورگر (۰٬۱٬۰) بیشتر
+ * است، پس بدون این override، پیامی که با ویژگی HTML «hidden» پنهان شده
+ * هنوز به‌شکل flex دیده می‌شود — همان چیزی که rk-modal-overlay و
+ * rk-field__error هم داشتند. در ری‌اکت اهمیتی ندارد چون `Notice` عنصرش را
+ * فقط وقتی نمایش می‌دهید mount می‌کند، ولی نوتیس‌های PHP-رندرشده معمولاً با
+ * جاوااسکریپت hidden را عوض می‌کنند (مثلاً بعد از پاسخ AJAX).
+ */
+.rk-notice.rk-notice[hidden] {
+	display: none;
+}
+
 .rk-notice__glyph {
 	flex: 0 0 auto;
 	margin-block-start: var(--rk-space-025);

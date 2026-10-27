@@ -12,9 +12,13 @@ export { default as Button } from './components/Button';
 export { default as TextField } from './components/TextField';
 export { default as Textarea } from './components/Textarea';
 export { default as NumberField } from './components/NumberField';
+export { default as OtpInput } from './components/OtpInput';
 export { default as Select } from './components/Select';
 export { default as Toggle } from './components/Toggle';
 export { default as FormRow } from './components/FormRow';
+export { default as SegmentedControl } from './components/SegmentedControl';
+export { default as RangeField } from './components/RangeField';
+export { default as ColorField } from './components/ColorField';
 
 /* ظرف‌ها */
 export { default as Card } from './components/Card';
@@ -34,6 +38,7 @@ export {
 	default as VerticalTabs,
 	VerticalTabsPanel,
 } from './components/VerticalTabs';
+export { default as DropdownMenu } from './components/DropdownMenu';
 
 /* بازخورد */
 export { default as Notice } from './components/Notice';
@@ -41,6 +46,7 @@ export { default as Badge } from './components/Badge';
 export { default as StatTile } from './components/StatTile';
 export { default as EmptyState } from './components/EmptyState';
 export { default as CodeBlock } from './components/CodeBlock';
+export { default as Tooltip } from './components/Tooltip';
 
 export {
 	default as Icon,
@@ -57,6 +63,7 @@ export {
 
 export { default as cx } from './utils/cx';
 export { default as attachFormGuard } from './utils/formGuard';
+export { default as attachOtpInput } from './utils/otpInput';
 
 /** نسخهٔ پکیج — باید با `package.json` و ثابت PHP یکی بماند. */
-export const VERSION = '0.3.1';
+export const VERSION = '0.7.1';

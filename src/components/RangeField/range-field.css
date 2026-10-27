@@ -1,0 +1,122 @@
+/**
+ * RangeField — لغزنده
+ *
+ * ریل نازک و مستطیلی، دسته مربع‌گوشه: همان زبان بصری سوییچ و دکمه، نه
+ * دایرهٔ کپسولیِ پیش‌فرض مرورگر.
+ *
+ * بخش پرشدهٔ ریل با یک گرادیان دومرحله‌ای ساخته می‌شود و درصدش از
+ * `--rk-range-filled` می‌آید که کامپوننت هنگام رندر می‌گذارد. مرورگرها
+ * سلکتور استانداردی برای «تا اینجا پر است» ندارند.
+ */
+
+.rk-range {
+	display: block;
+}
+
+.rk-range__control {
+	display: flex;
+	gap: var(--rk-space-15);
+	align-items: center;
+}
+
+/* ---------- ریل ---------- */
+
+.rk-range__input {
+	flex: 1 1 auto;
+	width: 100%;
+	height: var(--rk-range-thumb);
+	margin: var(--rk-space-0);
+	background: none;
+	cursor: pointer;
+	appearance: none;
+
+	/* بخش پرشدهٔ ریل. متغیر شد چون مرورگرها سلکتور مشترکی برای «تا اینجا
+	   پر است» ندارند و همین گرادیان در دو pseudo تکرار می‌شود. نام‌ها کوتاه
+	   شدند تا هر خط زیر سقف ۸۰ نویسه بماند. */
+	--rk-rng-a: var(--rk-color-brand-700) var(--rk-range-filled, 0%);
+	--rk-rng-b: var(--rk-color-neutral-200) var(--rk-range-filled, 0%);
+	--rk-range-bg: linear-gradient(to right, var(--rk-rng-a), var(--rk-rng-b));
+}
+
+.rk-range__input:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.rk-range__input::-webkit-slider-runnable-track {
+	height: var(--rk-range-track);
+	background: var(--rk-range-bg);
+	border-radius: var(--rk-radius-sm);
+}
+
+.rk-range__input::-moz-range-track {
+	height: var(--rk-range-track);
+	background: var(--rk-color-neutral-200);
+	border-radius: var(--rk-radius-sm);
+}
+
+.rk-range__input::-moz-range-progress {
+	height: var(--rk-range-track);
+	background: var(--rk-color-brand-700);
+	border-radius: var(--rk-radius-sm);
+}
+
+/* ---------- دسته ---------- */
+
+.rk-range__input::-webkit-slider-thumb {
+	width: var(--rk-range-thumb);
+	height: var(--rk-range-thumb);
+
+	/* ریل نازک است و دسته بلند؛ بدون این، دسته روی لبهٔ بالا می‌نشیند. */
+	margin-block-start: calc((var(--rk-range-track) - var(--rk-range-thumb)) / 2);
+	background-color: var(--rk-color-surface-raised);
+	border: var(--rk-border-width-strong) solid var(--rk-color-brand-700);
+	border-radius: var(--rk-radius-sm);
+	box-shadow: var(--rk-shadow-xs);
+	appearance: none;
+}
+
+.rk-range__input::-moz-range-thumb {
+	width: var(--rk-range-thumb);
+	height: var(--rk-range-thumb);
+	background-color: var(--rk-color-surface-raised);
+	border: var(--rk-border-width-strong) solid var(--rk-color-brand-700);
+	border-radius: var(--rk-radius-sm);
+	box-shadow: var(--rk-shadow-xs);
+}
+
+.rk-range__input:focus-visible {
+	outline: none;
+}
+
+.rk-range__input:focus-visible::-webkit-slider-thumb {
+	box-shadow: var(--rk-shadow-focus);
+}
+
+.rk-range__input:focus-visible::-moz-range-thumb {
+	box-shadow: var(--rk-shadow-focus);
+}
+
+/* ---------- عدد ---------- */
+
+/*
+ * عرض ثابت: بدون آن، رفتن از ۹ به ۱۰ کل ریل را یک نویسه جابه‌جا می‌کند و
+ * لغزنده زیر انگشت می‌پرد.
+ */
+.rk-range__value {
+	flex: 0 0 auto;
+	min-width: var(--rk-range-value-width);
+	font-size: var(--rk-font-size-sm);
+	font-weight: var(--rk-font-weight-medium);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.rk-range__unit {
+	margin-inline-start: var(--rk-space-025);
+	font-size: var(--rk-font-size-2xs);
+	font-weight: var(--rk-font-weight-regular);
+	color: var(--rk-color-text-muted);
+}

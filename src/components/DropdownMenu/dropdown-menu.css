@@ -1,0 +1,176 @@
+/**
+ * DropdownMenu — منوی کشویی عملیات
+ *
+ * دو مصرف‌کننده دارد و هر دو باید کار کنند:
+ *
+ *   ری‌اکت — `Dropdown` وردپرس منو را در یک پرتال بیرون از `.rk-menu-wrap`
+ *            رندر می‌کند، پس موقعیت‌یابی با خود وردپرس است و ما فقط پوستهٔ
+ *            پاپ‌اورش را خنثی می‌کنیم.
+ *   مارک‌آپ ساده — منو فرزند مستقیم `.rk-menu-wrap` است و موقعیتش را از
+ *            همین‌جا می‌گیرد.
+ *
+ * `.rk-menu` خودش هیچ موقعیتی ندارد؛ فقط یک جعبه است. همین جدایی است که
+ * اجازه می‌دهد یک کلاس در هر دو حالت درست بنشیند.
+ *
+ * ترتیب قاعده‌ها از کم‌ویژه به پرویژه چیده شده. جایگاه `--destructive` پیش از
+ * حالت‌هاست چون خودش یک کلاس ساده است، نه یک حالت.
+ */
+
+.rk-menu-wrap {
+	position: relative;
+	display: inline-flex;
+}
+
+/* ---------- جعبهٔ منو ---------- */
+
+.rk-menu {
+	display: flex;
+	flex-direction: column;
+	min-width: var(--rk-menu-min-width);
+	padding: var(--rk-space-05);
+	background-color: var(--rk-color-surface-raised);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+	box-shadow: var(--rk-shadow-lg);
+}
+
+/*
+ * همان تلهٔ `.rk-modal-overlay[hidden]`: قاعدهٔ `display: flex` بالا
+ * ویژه‌بودن بیشتری از قاعدهٔ پیش‌فرض مرورگر برای `[hidden]` دارد، پس بدون
+ * این خط منو با `hidden` هم دیده می‌شود.
+ */
+.rk-menu[hidden] {
+	display: none;
+}
+
+/* حالت مارک‌آپ ساده: منو زیر دکمه می‌نشیند */
+.rk-menu-wrap > .rk-menu {
+	position: absolute;
+	z-index: var(--rk-z-dropdown);
+	inset-block-start: calc(100% + var(--rk-space-05));
+	inset-inline-start: 0;
+}
+
+/* پوستهٔ پاپ‌اور وردپرس — قاب و سایهٔ خودش نباید روی قاب ما بیفتد */
+.rk-menu-popover.rk-menu-popover {
+	z-index: var(--rk-z-dropdown);
+}
+
+.rk-menu-popover.rk-menu-popover .components-popover__content {
+	background: none;
+	border: 0;
+	border-radius: var(--rk-radius-none);
+	box-shadow: none;
+}
+
+/* ---------- گزینه ---------- */
+
+.rk-menu__item {
+	display: flex;
+	align-items: center;
+	gap: var(--rk-space-1);
+	width: 100%;
+	min-height: var(--rk-control-height-sm);
+	padding: var(--rk-space-05) var(--rk-space-1);
+	font-family: var(--rk-font-family);
+	font-size: var(--rk-font-size-sm);
+	font-weight: var(--rk-font-weight-regular);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text);
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: var(--rk-radius-md);
+	transition: background-color var(--rk-duration-instant) var(--rk-easing);
+}
+
+/*
+ * گزینهٔ مخرب تا وقتی روی آن نرفته‌اید قرمز پررنگ نیست. فهرستی که سه قلم
+ * قرمزِ یک‌دست دارد، دیگر هیچ‌کدام را برجسته نمی‌کند.
+ */
+.rk-menu__item--destructive {
+	color: var(--rk-color-error);
+}
+
+.rk-menu__label {
+	flex: 1 1 auto;
+}
+
+/* توضیح کوتاه کنار گزینه — میان‌بر یا مقدار فعلی */
+.rk-menu__hint {
+	flex: 0 0 auto;
+	font-family: var(--rk-font-family-mono);
+	font-size: var(--rk-font-size-2xs);
+	letter-spacing: var(--rk-letter-spacing-caps);
+	color: var(--rk-color-text-muted);
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+/* ---------- حالت‌های گزینه ---------- */
+
+.rk-menu__item:hover,
+.rk-menu__item:focus-visible {
+	background-color: var(--rk-color-surface-hover);
+}
+
+/* انتخاب‌شده یک وضعیت است نه تأکید، پس فقط رنگ متن و وزن عوض می‌شود */
+.rk-menu__item.is-selected {
+	font-weight: var(--rk-font-weight-medium);
+	color: var(--rk-color-text-brand);
+}
+
+.rk-menu__item:disabled {
+	color: var(--rk-color-text-disabled);
+	cursor: not-allowed;
+	background: none;
+}
+
+.rk-menu__item--destructive:hover,
+.rk-menu__item--destructive:focus-visible {
+	color: var(--rk-color-error-hover);
+	background-color: var(--rk-color-error-bg);
+}
+
+/* ---------- آیکون گزینه ---------- */
+
+.rk-menu__item .rk-icon {
+	flex: 0 0 auto;
+	color: var(--rk-color-text-muted);
+}
+
+.rk-menu__item--destructive .rk-icon {
+	color: var(--rk-color-error);
+}
+
+.rk-menu__item.is-selected .rk-icon {
+	color: var(--rk-color-text-brand);
+}
+
+.rk-menu__item:disabled .rk-icon {
+	color: var(--rk-color-text-disabled);
+}
+
+/* ---------- جداکننده و سرتیتر گروه ---------- */
+
+/*
+ * جداکننده با `background-color` کشیده شده نه `border`. چون `<hr>` حاشیهٔ
+ * پیش‌فرض خودش را دارد که هرحال باید صفر شود، خط یک‌پیکسلی با ارتفاع و
+ * پس‌زمینه هم کوتاه‌تر می‌شود هم دقیق‌تر.
+ */
+.rk-menu__separator {
+	height: var(--rk-border-width);
+	margin: var(--rk-space-05);
+	background-color: var(--rk-color-border-subtle);
+	border: 0;
+}
+
+.rk-menu__heading {
+	padding: var(--rk-space-1) var(--rk-space-1) var(--rk-space-05);
+	font-size: var(--rk-font-size-2xs);
+	font-weight: var(--rk-font-weight-medium);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-muted);
+}

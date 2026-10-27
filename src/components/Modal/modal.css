@@ -75,6 +75,13 @@
 	height: auto;
 	padding: var(--rk-space-2);
 	margin: var(--rk-space-0);
+
+	/*
+	 * وردپرس سربرگ را `sticky` می‌کند چون در طرح خودش، محتوا زیر همان
+	 * سربرگ اسکرول می‌شود. اینجا سربرگ یک ردیف ثابت است و بدنه جدا اسکرول
+	 * می‌شود، پس sticky فقط یک لایهٔ اضافه روی محتوا می‌سازد.
+	 */
+	position: static;
 	background-color: var(--rk-color-surface);
 	border: 0;
 	border-block-end: var(--rk-border-width) solid var(--rk-color-border-subtle);
@@ -136,6 +143,24 @@
 	padding: var(--rk-space-0);
 	margin: var(--rk-space-0);
 	overflow: hidden;
+}
+
+/*
+ * پوشش میانیِ وردپرس.
+ *
+ * `Modal` فرزندانش را داخل `.components-modal__children-container` می‌گذارد،
+ * نه مستقیم زیر `__content`. بدون این قاعده، زنجیرهٔ flex همین‌جا قطع می‌شود:
+ * `flex: 1` و `min-height: 0` روی بدنه بی‌اثر می‌مانند، بدنه به‌جای اسکرول
+ * سرریز می‌کند و محتوا زیر سربرگ می‌رود.
+ *
+ * روی مودال‌های کوتاه هیچ‌وقت دیده نمی‌شود — فقط وقتی محتوا از ارتفاع مودال
+ * بلندتر شود. برای همین تا `ItemPicker` ساخته نشده بود پنهان مانده بود.
+ */
+.rk-modal .components-modal__children-container {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
 }
 
 .rk-modal__body {

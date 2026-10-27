@@ -1,0 +1,106 @@
+/**
+ * Tooltip — راهنمای شناور
+ *
+ * کل رفتار همین‌جاست: نمایش با `:hover` و `:focus-within` روی والد. هیچ
+ * جاوااسکریپتی لازم نیست، پس روی مارک‌آپ سادهٔ PHP هم بدون تغییر کار می‌کند.
+ *
+ * جهت: این دیزاین سیستم راست‌به‌چپ است و `.rk-root` هم `direction: rtl` را
+ * تثبیت می‌کند. پس `transform` افقیِ زیر که فیزیکی است (نه منطقی)، عمداً
+ * مقدار راست‌به‌چپ دارد.
+ *
+ * ترتیب قاعده‌ها: پایه ← جهت‌ها ← نمایش. این ترتیب از کم‌ویژه به پرویژه است؛
+ * به‌هم‌ریختنش یعنی قاعده‌ای که باید غالب باشد، زیر دست قاعدهٔ قبلی می‌ماند.
+ */
+
+.rk-tooltip {
+	position: relative;
+	display: inline-flex;
+	vertical-align: middle;
+}
+
+/* فرزند غیرعنصری که خودمان قابل فوکوسش کردیم */
+.rk-tooltip__trigger {
+	display: inline-flex;
+	align-items: center;
+	border-block-end: 1px dotted var(--rk-color-border-strong);
+}
+
+/* ---------- حباب ---------- */
+
+.rk-tooltip__bubble {
+	position: absolute;
+	z-index: var(--rk-z-dropdown);
+	inset-block-end: calc(100% + var(--rk-space-05));
+	inset-inline-start: 50%;
+	width: max-content;
+	max-width: var(--rk-tooltip-max-width);
+	padding: var(--rk-space-05) var(--rk-space-1);
+	font-family: var(--rk-font-family);
+	font-size: var(--rk-font-size-xs);
+	font-weight: var(--rk-font-weight-regular);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-inverse);
+	text-align: center;
+	white-space: normal;
+	background-color: var(--rk-color-neutral-800);
+	border-radius: var(--rk-radius-md);
+	box-shadow: var(--rk-shadow-md);
+	transform: translateX(50%);
+
+	/* `visibility` هم لازم است: با `opacity: 0` تنها، حباب هنوز در درخت
+	   دسترس‌پذیری خوانده می‌شود و روی موس هم واکنش می‌گیرد. */
+	visibility: hidden;
+	opacity: 0;
+	transition:
+		opacity var(--rk-duration-fast) var(--rk-easing),
+		visibility var(--rk-duration-fast) var(--rk-easing);
+	pointer-events: none;
+}
+
+/* میان‌بر کیبورد داخل حباب */
+.rk-tooltip__shortcut {
+	margin-inline-start: var(--rk-space-1);
+	font-family: var(--rk-font-family-mono);
+	font-size: var(--rk-font-size-2xs);
+	letter-spacing: var(--rk-letter-spacing-caps);
+	color: var(--rk-color-neutral-300);
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+/* ---------- جهت‌ها ---------- */
+
+.rk-tooltip--bottom > .rk-tooltip__bubble {
+	inset-block-start: calc(100% + var(--rk-space-05));
+	inset-block-end: auto;
+}
+
+.rk-tooltip--start > .rk-tooltip__bubble,
+.rk-tooltip--end > .rk-tooltip__bubble {
+	inset-block-start: 50%;
+	inset-block-end: auto;
+	transform: translateY(-50%);
+}
+
+.rk-tooltip--start > .rk-tooltip__bubble {
+	inset-inline-start: auto;
+	inset-inline-end: calc(100% + var(--rk-space-05));
+}
+
+.rk-tooltip--end > .rk-tooltip__bubble {
+	inset-inline-start: calc(100% + var(--rk-space-05));
+}
+
+/* ---------- نمایش ---------- */
+
+/* نمایش دائمی — برای صفحهٔ نمایشی و هر جایی که باید بدون موس دیده شود */
+.rk-tooltip--open > .rk-tooltip__bubble {
+	visibility: visible;
+	opacity: 1;
+}
+
+.rk-tooltip:hover > .rk-tooltip__bubble,
+.rk-tooltip:focus-within > .rk-tooltip__bubble {
+	visibility: visible;
+	opacity: 1;
+}

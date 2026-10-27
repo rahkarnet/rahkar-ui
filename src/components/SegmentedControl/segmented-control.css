@@ -1,0 +1,112 @@
+/**
+ * SegmentedControl — انتخاب تک‌گزینه‌ای افقی
+ *
+ * یک قاب بیرونی با پس‌زمینهٔ فرورفته، و گزینه‌ها داخلش. گزینهٔ انتخاب‌شده
+ * «بالا می‌آید» (سطح روشن + سایهٔ خفیف) به‌جای اینکه رنگ برند بگیرد: این یک
+ * انتخاب است نه یک عمل، و رنگ برند در این سیستم برای تأکید روی عمل است.
+ *
+ * `:hover` عمداً با `:not()` محدود نشده. به‌جایش قاعده‌های `.is-selected` و
+ * `:disabled` بعد از آن می‌آیند و با همان ویژه‌بودن غالب می‌شوند — هم کوتاه‌تر
+ * است، هم ترتیب قاعده‌ها از کم‌ویژه به پرویژه دست‌نخورده می‌ماند.
+ */
+
+.rk-segmented {
+	display: inline-flex;
+	gap: var(--rk-space-025);
+	padding: var(--rk-space-025);
+	background-color: var(--rk-color-surface-sunken);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+}
+
+.rk-segmented--full {
+	display: flex;
+	width: 100%;
+}
+
+/* ---------- گزینه ---------- */
+
+.rk-segmented__option {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--rk-space-05);
+	min-width: var(--rk-control-height-md);
+	height: calc(var(--rk-control-height-md) - var(--rk-space-05));
+	padding-inline: var(--rk-space-15);
+	font-family: var(--rk-font-family);
+	font-size: var(--rk-font-size-sm);
+	font-weight: var(--rk-font-weight-regular);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-muted);
+	white-space: nowrap;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: var(--rk-radius-md);
+	transition:
+		color var(--rk-duration-instant) var(--rk-easing),
+		background-color var(--rk-duration-instant) var(--rk-easing);
+}
+
+.rk-segmented__option .rk-icon {
+	color: currentcolor;
+}
+
+.rk-segmented__option:hover {
+	color: var(--rk-color-text);
+	background-color: var(--rk-color-surface-hover);
+}
+
+/* ---------- اندازه و چیدمان ---------- */
+
+.rk-segmented--full > .rk-segmented__option {
+	flex: 1 1 0;
+}
+
+.rk-segmented--sm > .rk-segmented__option {
+	min-width: var(--rk-control-height-sm);
+	height: calc(var(--rk-control-height-sm) - var(--rk-space-05));
+	padding-inline: var(--rk-space-1);
+	font-size: var(--rk-font-size-xs);
+}
+
+.rk-segmented--lg > .rk-segmented__option {
+	min-width: var(--rk-control-height-lg);
+	height: calc(var(--rk-control-height-lg) - var(--rk-space-05));
+	padding-inline: var(--rk-space-2);
+	font-size: var(--rk-font-size-md);
+}
+
+/* فقط آیکون — گزینه مربع می‌شود تا ردیفی از آیکون‌ها هم‌عرض بماند */
+.rk-segmented--icon-only > .rk-segmented__option {
+	width: calc(var(--rk-control-height-md) - var(--rk-space-05));
+	min-width: auto;
+	padding-inline: var(--rk-space-0);
+}
+
+/* ---------- حالت‌ها ---------- */
+
+.rk-segmented__option.is-selected {
+	font-weight: var(--rk-font-weight-medium);
+	color: var(--rk-color-text-strong);
+	background-color: var(--rk-color-surface-raised);
+	box-shadow: var(--rk-shadow-sm);
+}
+
+.rk-segmented__option:disabled {
+	color: var(--rk-color-text-disabled);
+	cursor: not-allowed;
+	background: none;
+	box-shadow: var(--rk-shadow-none);
+}
+
+/* ---------- ترکیب اندازه و فقط‌آیکون ---------- */
+
+.rk-segmented--icon-only.rk-segmented--sm > .rk-segmented__option {
+	width: calc(var(--rk-control-height-sm) - var(--rk-space-05));
+}
+
+.rk-segmented--icon-only.rk-segmented--lg > .rk-segmented__option {
+	width: calc(var(--rk-control-height-lg) - var(--rk-space-05));
+}

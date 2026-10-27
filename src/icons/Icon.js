@@ -95,4 +95,22 @@ export const ICON_NAMES = [
 	'copy',
 	'download',
 	'plug',
+
+	/* بوم ویرایش — سربرگ‌ساز و صفحه‌محصول‌ساز */
+	'grip',
+	'more-vertical',
+	'eye',
+	'eye-off',
+	'duplicate',
+	'arrow-up',
+	'arrow-down',
+
+	/* ویجت‌های سربرگ */
+	'image',
+	'link',
+	'menu',
+	'user',
+	'cart',
+	'phone',
+	'type',
 ];

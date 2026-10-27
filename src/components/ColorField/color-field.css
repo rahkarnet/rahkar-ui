@@ -1,0 +1,105 @@
+/**
+ * ColorField — انتخاب رنگ
+ *
+ * هر فیلد یک ردیف است، نه یک بلوک. پالت داخل پاپ‌اور می‌نشیند و فقط وقتی
+ * باز می‌شود که کاربر بخواهد رنگ را عوض کند — کاری که یک بار انجام می‌دهد،
+ * نه چیزی که باید همیشه روی صفحه باشد.
+ */
+
+.rk-color + .rk-color {
+	margin-block-start: var(--rk-space-05);
+}
+
+.rk-color__wrap {
+	display: block;
+}
+
+/* ---------- ردیف ---------- */
+
+.rk-color__toggle {
+	display: flex;
+	gap: var(--rk-space-1);
+	align-items: center;
+	width: 100%;
+	min-height: var(--rk-control-height-md);
+	padding: var(--rk-space-05) var(--rk-space-1);
+	font-family: var(--rk-font-family);
+	font-size: var(--rk-font-size-sm);
+	color: var(--rk-color-text);
+	text-align: start;
+	cursor: pointer;
+	background-color: var(--rk-color-surface);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-md);
+	transition: border-color var(--rk-duration-instant) var(--rk-easing);
+}
+
+/* `:hover` بدون `:not()` — قاعدهٔ `:disabled` پایین‌تر و با همان ویژه‌بودن
+   غالب می‌شود؛ ترتیب از کم‌ویژه به پرویژه هم دست‌نخورده می‌ماند. */
+.rk-color__toggle:hover {
+	border-color: var(--rk-color-border-strong);
+}
+
+.rk-color__toggle:disabled {
+	color: var(--rk-color-text-disabled);
+	cursor: not-allowed;
+	background-color: var(--rk-color-surface-sunken);
+	border-color: var(--rk-color-border);
+}
+
+.rk-color__label {
+	flex: 1 1 auto;
+}
+
+/* مقدار فعلی — کم‌رنگ، چون نمونه‌رنگ خودش گویاتر است */
+.rk-color__value {
+	flex: 0 0 auto;
+	font-size: var(--rk-font-size-xs);
+	color: var(--rk-color-text-muted);
+}
+
+/* ---------- نمونه‌رنگ ---------- */
+
+.rk-color__swatch {
+	flex: 0 0 auto;
+	width: var(--rk-swatch-size);
+	height: var(--rk-swatch-size);
+	border: var(--rk-border-width) solid var(--rk-color-border-strong);
+	border-radius: var(--rk-radius-sm);
+}
+
+/*
+ * «تعیین‌نشده» با شطرنجی نشان داده می‌شود و نه با سفید: سفید خودش یک رنگ
+ * معتبر در پالت است و این دو باید از هم قابل تشخیص باشند.
+ */
+.rk-color__swatch.is-empty {
+	background-image:
+		linear-gradient(45deg, var(--rk-color-neutral-200) 25%, transparent 25%),
+		linear-gradient(-45deg, var(--rk-color-neutral-200) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--rk-color-neutral-200) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--rk-color-neutral-200) 75%);
+	background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+	background-size: 8px 8px;
+}
+
+/* ---------- پاپ‌اور پالت ---------- */
+
+.rk-color__panel {
+	min-width: var(--rk-color-panel-width);
+	padding: var(--rk-space-15);
+	background-color: var(--rk-color-surface-raised);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+	box-shadow: var(--rk-shadow-lg);
+}
+
+.rk-color__popover.rk-color__popover .components-popover__content {
+	background: none;
+	border: 0;
+	border-radius: var(--rk-radius-none);
+	box-shadow: none;
+}
+
+.rk-color__panel .components-circular-option-picker__swatches {
+	gap: var(--rk-space-05);
+}

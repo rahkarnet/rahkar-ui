@@ -79,6 +79,20 @@
 		inset-inline-start var(--rk-duration-normal) var(--rk-easing),
 		border-color var(--rk-duration-fast) var(--rk-easing);
 	pointer-events: none;
+
+	/*
+	 * خنثی‌کردن جابه‌جاییِ خودِ وردپرس.
+	 *
+	 * `components-form-toggle` دسته را با `transform: translateX()` حرکت
+	 * می‌دهد. ما با `inset-inline-start` حرکتش می‌دهیم (چون منطقی است و در
+	 * راست‌به‌چپ درست کار می‌کند). اگر هر دو بمانند، دسته دو بار جابه‌جا
+	 * می‌شود و از شیار بیرون می‌زند.
+	 *
+	 * این روی مارک‌آپ سادهٔ صفحهٔ نمایشی هیچ‌وقت دیده نمی‌شود، چون آنجا
+	 * کلاس‌های وردپرس اصلاً وجود ندارند و استایل خودشان هم لود نیست. فقط در
+	 * پیشخوان واقعی و با نسخهٔ ری‌اکتی بیرون می‌زند.
+	 */
+	transform: none;
 }
 
 /* سه شیار روی دسته — جزئیات «ابزارِ دست» */
@@ -103,10 +117,18 @@
 	border-color: var(--rk-color-brand-800);
 }
 
+/*
+ * قاعدهٔ روشنِ وردپرس (`.components-form-toggle.is-checked .…__thumb`) هم
+ * `transform` می‌گذارد و هم `border-width: 0`. ویژه‌بودنش از قاعدهٔ پایهٔ ما
+ * بیشتر است، پس خنثی‌کردنشان باید همین‌جا تکرار شود — این سلکتور ویژه‌تر است
+ * و غالب می‌شود.
+ */
 .rk-toggle__control input[type="checkbox"]:checked ~ .components-form-toggle__thumb,
 .rk-toggle__control input[type="checkbox"]:checked ~ .rk-toggle__thumb {
 	inset-inline-start: var(--rk-toggle-travel);
+	border-width: var(--rk-border-width);
 	border-color: var(--rk-color-brand-900);
+	transform: none;
 }
 
 /* ---------- فوکوس و غیرفعال ---------- */

@@ -1,0 +1,141 @@
+/**
+ * OtpInput — ورود کد یک‌بارمصرف
+ *
+ * هیچ پایه‌ای در ‎@wordpress/components‎ ندارد، پس از صفر است. سلکتورها فقط
+ * کلاس `rk-otp*` را می‌گیرند، ولی مثل بقیهٔ کامپوننت‌ها روی مارک‌آپ ساده‌ای که
+ * PHP چاپ کرده هم کار می‌کند — نگهبان وانیلا (`attachOtpInput`) دقیقاً همین
+ * کلاس‌ها را انتظار دارد.
+ *
+ * جهت همیشه LTR است، حتی داخل صفحهٔ راست‌به‌چپ: کد یک‌بارمصرف یک رشتهٔ رقمی
+ * است، نه متن؛ همان قاعده‌ای که NumberField و ستون‌های `__mono` جدول دارند.
+ * این را هم با ویژگی `dir="ltr"` در مارک‌آپ و هم با `direction` اینجا تثبیت
+ * می‌کنیم تا الگوریتم دوجهته مرورگر هیچ‌جا رقم‌ها را برنگرداند.
+ */
+
+.rk-otp {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rk-otp-gap);
+	direction: ltr;
+}
+
+.rk-otp__box {
+	width: var(--rk-otp-box-md);
+	height: var(--rk-otp-box-md);
+	padding: var(--rk-space-0);
+	background-color: var(--rk-color-surface);
+	border: var(--rk-border-width) solid var(--rk-color-border-strong);
+	border-radius: var(--rk-radius-md);
+	box-shadow: var(--rk-shadow-inset);
+	font-family: var(--rk-font-family-mono);
+	font-size: var(--rk-font-size-2xl);
+	font-weight: var(--rk-font-weight-bold);
+	line-height: 1;
+	color: var(--rk-color-text-strong);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	transition:
+		border-color var(--rk-duration-fast) var(--rk-easing),
+		box-shadow var(--rk-duration-fast) var(--rk-easing);
+}
+
+/* ---------- اندازه‌ها ---------- */
+
+.rk-otp--sm .rk-otp__box {
+	width: var(--rk-otp-box-sm);
+	height: var(--rk-otp-box-sm);
+	font-size: var(--rk-font-size-lg);
+}
+
+.rk-otp--lg .rk-otp__box {
+	width: var(--rk-otp-box-lg);
+	height: var(--rk-otp-box-lg);
+	font-size: var(--rk-font-size-3xl);
+}
+
+/* ---------- حالت‌ها، به‌ترتیب صعودیِ ویژه‌بودن ---------- */
+
+.rk-otp .rk-otp__box:disabled {
+	background-color: var(--rk-color-surface-disabled);
+	border-color: var(--rk-color-border);
+	color: var(--rk-color-text-disabled);
+	box-shadow: var(--rk-shadow-none);
+	cursor: not-allowed;
+}
+
+.rk-otp.rk-otp--error .rk-otp__box {
+	background-color: var(--rk-color-error-bg);
+	border-color: var(--rk-color-error);
+}
+
+.rk-otp .rk-otp__box:hover:not(:disabled) {
+	border-color: var(--rk-color-neutral-400);
+}
+
+.rk-otp .rk-otp__box:focus:not(:disabled) {
+	border-color: var(--rk-color-focus);
+	box-shadow: var(--rk-shadow-focus);
+	outline: none;
+}
+
+/* بدون این دوتا، هاور/فوکوس روی جعبهٔ قرمزِ حالت خطا، حاشیه را به رنگ خنثی
+   برمی‌گرداند — چون آن قاعده‌ها ویژه‌بودن بیشتری از رنگ پایهٔ خطا دارند. */
+.rk-otp.rk-otp--error .rk-otp__box:hover:not(:disabled) {
+	border-color: var(--rk-color-error);
+}
+
+.rk-otp.rk-otp--error .rk-otp__box:focus:not(:disabled) {
+	border-color: var(--rk-color-error);
+	box-shadow: var(--rk-shadow-focus-error);
+}
+
+/* در حال بررسی سمت سرور — جعبه‌ها هنوز خوانا هستند، فقط قفل و کم‌رنگ */
+.rk-otp.rk-otp--busy {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* ---------- لرزش «کد اشتباه بود» ---------- */
+
+.rk-otp.rk-otp--shake {
+	animation: rk-otp-shake var(--rk-duration-normal) var(--rk-easing);
+	animation-iteration-count: 2;
+}
+
+@keyframes rk-otp-shake {
+
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+
+	25% {
+		transform: translateX(-4px);
+	}
+
+	75% {
+		transform: translateX(4px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rk-otp.rk-otp--shake {
+		animation: none;
+	}
+}
+
+/* ---------- موبایل — عرض کم، جعبه‌ها جمع‌تر ---------- */
+
+@media (max-width: 400px) {
+
+	.rk-otp {
+		gap: var(--rk-space-05);
+	}
+
+	.rk-otp__box {
+		width: var(--rk-otp-box-sm);
+		height: var(--rk-otp-box-sm);
+		font-size: var(--rk-font-size-xl);
+	}
+}
