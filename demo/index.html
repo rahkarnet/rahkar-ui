@@ -392,6 +392,90 @@
 		</div>
 	</section>
 
+	<!-- ================= ورود کد یک‌بارمصرف ================= -->
+	<section class="demo-section">
+		<h2>ورود کد یک‌بارمصرف</h2>
+		<p class="demo-note">جعبهٔ آخر زنده است — کد پنج‌رقمی را تایپ یا پیست کنید (فارسی هم قبول است) تا خودکار سابمیت شبیه‌سازی‌شده را ببینید.</p>
+		<div class="demo-panel">
+			<div class="demo-row">
+				<span class="demo-label">اندازه‌ها</span>
+				<div class="rk-otp rk-otp--sm" dir="ltr">
+					<input class="rk-otp__box" value="4" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="8" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="۲" readonly aria-hidden="true" tabindex="-1">
+				</div>
+				<div class="rk-otp" dir="ltr">
+					<input class="rk-otp__box" value="4" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="8" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="۲" readonly aria-hidden="true" tabindex="-1">
+				</div>
+				<div class="rk-otp rk-otp--lg" dir="ltr">
+					<input class="rk-otp__box" value="4" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="8" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="۲" readonly aria-hidden="true" tabindex="-1">
+				</div>
+			</div>
+
+			<div class="demo-row">
+				<span class="demo-label">خطا</span>
+				<div class="rk-otp rk-otp--error" dir="ltr">
+					<input class="rk-otp__box" value="9" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="1" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="1" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="0" readonly aria-hidden="true" tabindex="-1">
+					<input class="rk-otp__box" value="0" readonly aria-hidden="true" tabindex="-1">
+				</div>
+			</div>
+
+			<div class="demo-row">
+				<span class="demo-label">در حال بررسی</span>
+				<div class="rk-otp rk-otp--busy" dir="ltr">
+					<input class="rk-otp__box" value="4" readonly aria-hidden="true" tabindex="-1" disabled>
+					<input class="rk-otp__box" value="8" readonly aria-hidden="true" tabindex="-1" disabled>
+					<input class="rk-otp__box" value="2" readonly aria-hidden="true" tabindex="-1" disabled>
+					<input class="rk-otp__box" value="9" readonly aria-hidden="true" tabindex="-1" disabled>
+					<input class="rk-otp__box" value="" readonly aria-hidden="true" tabindex="-1" disabled>
+				</div>
+			</div>
+
+			<div class="demo-row">
+				<span class="demo-label">غیرفعال</span>
+				<div class="rk-otp" dir="ltr">
+					<input class="rk-otp__box" value="4" readonly aria-hidden="true" tabindex="-1" disabled>
+					<input class="rk-otp__box" value="8" readonly aria-hidden="true" tabindex="-1" disabled>
+					<input class="rk-otp__box" value="2" readonly aria-hidden="true" tabindex="-1" disabled>
+				</div>
+			</div>
+		</div>
+
+		<div class="demo-panel" style="max-width:360px;margin-block-start:var(--rk-space-2);text-align:center">
+			<svg class="rk-icon rk-icon--lg" style="color:var(--rk-color-brand-700)"><use href="../src/icons/sprite.svg#rk-key"></use></svg>
+			<h3 class="rk-title" style="margin-block-start:var(--rk-space-1);font-size:var(--rk-font-size-lg)">کد تأیید</h3>
+			<p class="rk-subtitle" style="margin-block-start:var(--rk-space-05)">کد ۵ رقمی پیامک‌شده به <span class="rk-mono">۰۹۱۲۳۴۵۶۷۸۹</span> را وارد کنید.</p>
+
+			<div style="display:flex;justify-content:center;margin-block-start:var(--rk-space-3)">
+				<div class="rk-otp" id="otp-demo" dir="ltr">
+					<input class="rk-otp__box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۱ از ۵">
+					<input class="rk-otp__box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="رقم ۲ از ۵">
+					<input class="rk-otp__box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="رقم ۳ از ۵">
+					<input class="rk-otp__box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="رقم ۴ از ۵">
+					<input class="rk-otp__box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="رقم ۵ از ۵">
+				</div>
+			</div>
+
+			<p class="rk-field__error" id="otp-demo-error" role="alert" hidden style="justify-content:center;margin-block-start:var(--rk-space-15)">
+				<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-alert"></use></svg>
+				کد وارد‌شده درست نیست.
+			</p>
+
+			<p class="rk-field__help" id="otp-demo-status" style="margin-block-start:var(--rk-space-15)">در انتظار تایپ کد…</p>
+
+			<button class="rk-button rk-button--secondary rk-button--sm" id="otp-demo-fail" type="button" style="margin-block-start:var(--rk-space-1)">
+				شبیه‌سازی کد اشتباه
+			</button>
+		</div>
+	</section>
+
 	<!-- ================= کارت ماژول ================= -->
 	<section class="demo-section">
 		<h2>کارت ماژول</h2>
@@ -606,6 +690,303 @@
 					</div>
 				</div>
 			</div>
+		</div>
+	</section>
+
+	<!-- ================= راهنما، منو و انتخاب قطعه‌ای ================= -->
+	<section class="demo-section">
+		<h2>راهنمای شناور، منوی عملیات و انتخاب قطعه‌ای</h2>
+		<p class="demo-note">
+			سه کنترلی که بوم ویرایش — سربرگ‌ساز و بعدتر صفحه‌محصول‌ساز — بدونشان ساخته نمی‌شود.
+			هر سه در صفحهٔ تنظیمات هم به کار می‌آیند، پس در باندل اصلی‌اند نه در باندل بیلدر.
+		</p>
+
+		<div class="demo-panel">
+			<div class="demo-row">
+				<span class="demo-label">راهنما</span>
+				<span class="rk-tooltip">
+					<button class="rk-button rk-button--secondary rk-button--icon-only" type="button" aria-label="حذف">
+						<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-trash"></use></svg>
+					</button>
+					<span class="rk-tooltip__bubble" role="tooltip">حذف ویجت</span>
+				</span>
+				<span class="rk-tooltip rk-tooltip--bottom">
+					<button class="rk-button rk-button--secondary rk-button--icon-only" type="button" aria-label="تکثیر">
+						<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-duplicate"></use></svg>
+					</button>
+					<span class="rk-tooltip__bubble" role="tooltip">تکثیر<span class="rk-tooltip__shortcut">Ctrl+D</span></span>
+				</span>
+				<span class="rk-tooltip rk-tooltip--end">
+					<button class="rk-button rk-button--secondary rk-button--icon-only" type="button" aria-label="پنهان">
+						<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-eye-off"></use></svg>
+					</button>
+					<span class="rk-tooltip__bubble" role="tooltip">موقتاً از سربرگ بردار</span>
+				</span>
+				<span class="rk-tooltip rk-tooltip--open" style="margin-inline-start:var(--rk-space-4)">
+					<button class="rk-button rk-button--secondary" type="button">همیشه باز</button>
+					<span class="rk-tooltip__bubble" role="tooltip">کلاس <span class="rk-mono">rk-tooltip--open</span> حباب را بدون موس نگه می‌دارد</span>
+				</span>
+			</div>
+
+			<p class="demo-note">
+				موقعیت‌یابی کامل CSS است و تشخیص برخورد با لبهٔ صفحه ندارد؛ اگر حباب بیرون زد،
+				<span class="rk-mono">placement</span> را دستی عوض کنید.
+			</p>
+		</div>
+
+		<div class="demo-panel">
+			<div class="demo-row">
+				<span class="demo-label">منوی عملیات</span>
+
+				<span class="rk-menu-wrap" data-rk-menu>
+					<button class="rk-button rk-button--secondary rk-button--sm rk-button--icon-only rk-menu__toggle" type="button"
+						aria-haspopup="menu" aria-expanded="false" aria-label="عملیات سطر" data-rk-menu-toggle>
+						<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-more-vertical"></use></svg>
+					</button>
+					<div class="rk-menu" role="menu" aria-label="عملیات سطر" tabindex="-1" hidden>
+						<button class="rk-menu__item" role="menuitem" tabindex="-1" type="button">
+							<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-duplicate"></use></svg>
+							<span class="rk-menu__label">تکثیر سطر</span>
+							<span class="rk-menu__hint">Ctrl+D</span>
+						</button>
+						<button class="rk-menu__item" role="menuitem" tabindex="-1" type="button">
+							<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-eye-off"></use></svg>
+							<span class="rk-menu__label">پنهان‌کردن سطر</span>
+						</button>
+						<hr class="rk-menu__separator">
+						<button class="rk-menu__item rk-menu__item--destructive" role="menuitem" tabindex="-1" type="button">
+							<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-trash"></use></svg>
+							<span class="rk-menu__label">حذف سطر</span>
+						</button>
+					</div>
+				</span>
+
+				<span class="demo-label" style="margin-inline-start:var(--rk-space-3)">باز، با گروه و وضعیت</span>
+			</div>
+
+			<!-- منوی باز، بیرون از جریان تا قاب پنل را بالا نبرد -->
+			<div class="rk-menu" role="menu" aria-label="انتقال ویجت" tabindex="-1" style="max-width:220px">
+				<span class="rk-menu__heading" role="presentation">انتقال به</span>
+				<button class="rk-menu__item is-selected" role="menuitemradio" aria-checked="true" tabindex="-1" type="button">
+					<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-check"></use></svg>
+					<span class="rk-menu__label">سطر اصلی — راست</span>
+				</button>
+				<button class="rk-menu__item" role="menuitemradio" aria-checked="false" tabindex="-1" type="button">
+					<span class="rk-menu__label">سطر اصلی — وسط</span>
+				</button>
+				<button class="rk-menu__item" role="menuitemradio" aria-checked="false" tabindex="-1" type="button" disabled>
+					<span class="rk-menu__label">سطر موبایل — چپ</span>
+					<span class="rk-menu__hint">پر</span>
+				</button>
+			</div>
+
+			<p class="demo-note">
+				گزینهٔ مخرب تا وقتی روی آن نرفته‌اید قرمزِ پررنگ نیست: فهرستی که سه قلم قرمزِ یک‌دست دارد،
+				دیگر هیچ‌کدام را برجسته نمی‌کند. گزینه‌ای که وضعیت انتخاب دارد
+				<span class="rk-mono">menuitemradio</span> است نه <span class="rk-mono">menuitem</span> —
+				روی دومی <span class="rk-mono">aria-checked</span> اصلاً معتبر نیست و صفحه‌خوان نادیده‌اش می‌گیرد.
+			</p>
+		</div>
+
+		<div class="demo-panel">
+			<div class="demo-row">
+				<span class="demo-label">ترازبندی</span>
+				<div class="rk-segmented" role="radiogroup" aria-label="ترازبندی" data-rk-segmented>
+					<button class="rk-segmented__option is-selected" role="radio" aria-checked="true" tabindex="0" type="button">
+						<span class="rk-segmented__label">راست</span>
+					</button>
+					<button class="rk-segmented__option" role="radio" aria-checked="false" tabindex="-1" type="button">
+						<span class="rk-segmented__label">وسط</span>
+					</button>
+					<button class="rk-segmented__option" role="radio" aria-checked="false" tabindex="-1" type="button">
+						<span class="rk-segmented__label">چپ</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="demo-row">
+				<span class="demo-label">فقط آیکون، ریز</span>
+				<div class="rk-segmented rk-segmented--sm rk-segmented--icon-only" role="radiogroup" aria-label="ترتیب" data-rk-segmented>
+					<button class="rk-segmented__option is-selected" role="radio" aria-checked="true" tabindex="0" type="button" aria-label="صعودی">
+						<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-arrow-up"></use></svg>
+					</button>
+					<button class="rk-segmented__option" role="radio" aria-checked="false" tabindex="-1" type="button" aria-label="نزولی">
+						<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-arrow-down"></use></svg>
+					</button>
+				</div>
+
+				<span class="demo-label" style="margin-inline-start:var(--rk-space-3)">با گزینهٔ غیرفعال</span>
+				<div class="rk-segmented" role="radiogroup" aria-label="حالت نمایش" data-rk-segmented>
+					<button class="rk-segmented__option is-selected" role="radio" aria-checked="true" tabindex="0" type="button">
+						<span class="rk-segmented__label">شبکه</span>
+					</button>
+					<button class="rk-segmented__option" role="radio" aria-checked="false" tabindex="-1" type="button">
+						<span class="rk-segmented__label">فهرست</span>
+					</button>
+					<button class="rk-segmented__option" role="radio" aria-checked="false" tabindex="-1" type="button" disabled>
+						<span class="rk-segmented__label">نقشه</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="demo-row">
+				<span class="demo-label">تمام‌عرض</span>
+				<div class="rk-segmented rk-segmented--full" role="radiogroup" aria-label="دورهٔ گزارش" data-rk-segmented style="max-width:360px">
+					<button class="rk-segmented__option" role="radio" aria-checked="false" tabindex="-1" type="button">
+						<span class="rk-segmented__label">امروز</span>
+					</button>
+					<button class="rk-segmented__option is-selected" role="radio" aria-checked="true" tabindex="0" type="button">
+						<span class="rk-segmented__label">هفت روز</span>
+					</button>
+					<button class="rk-segmented__option" role="radio" aria-checked="false" tabindex="-1" type="button">
+						<span class="rk-segmented__label">سی روز</span>
+					</button>
+				</div>
+			</div>
+
+			<p class="demo-note">
+				با کلید جهت هم کار می‌کند. چون این سیستم راست‌به‌چپ است،
+				<span class="rk-mono">ArrowLeft</span> یعنی «بعدی» و <span class="rk-mono">ArrowRight</span> یعنی «قبلی»؛
+				<span class="rk-mono">ArrowUp</span> و <span class="rk-mono">ArrowDown</span> هم مستقل از جهت کار می‌کنند.
+				گزینهٔ غیرفعال در پیمایش رد می‌شود.
+			</p>
+		</div>
+	</section>
+
+	<!-- ================= بوم بیلدر ================= -->
+	<section class="demo-section">
+		<h2>بوم بیلدر — ناحیه و چیپ ویجت</h2>
+		<p class="demo-note">
+			استایل‌های <span class="rk-mono">rahkar-ui/builder</span> — باندل جدا، روی
+			<span class="rk-mono">window.rahkarUI.builder</span>.
+			اینجا فقط <strong>حالت‌های بصری</strong> دیده می‌شود، نه خود درگ‌ودراپ:
+			هستهٔ آن ری‌اکت است و این صفحه عمداً مارک‌آپ ساده است.
+			رفتارش با آزمون واحد سنجیده می‌شود (<span class="rk-mono">npm test</span>).
+		</p>
+
+		<div class="demo-panel">
+			<div class="demo-row">
+				<span class="demo-label">سه حالت ناحیه</span>
+			</div>
+
+			<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--rk-space-2)">
+				<div class="rk-zone rk-zone--clone">
+					<span class="rk-zone__label">پالت</span>
+					<ul class="rk-zone__items">
+						<li class="rk-sortable rk-sortable--grabbable">
+							<div class="rk-bitem rk-bitem--compact">
+								<span class="rk-bitem__grip"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-grip"></use></svg></span>
+								<span class="rk-bitem__main">
+									<svg class="rk-icon rk-bitem__icon"><use href="../src/icons/sprite.svg#rk-image"></use></svg>
+									<span class="rk-bitem__text"><span class="rk-bitem__label">لوگو</span></span>
+								</span>
+							</div>
+						</li>
+						<li class="rk-sortable rk-sortable--grabbable">
+							<div class="rk-bitem rk-bitem--compact">
+								<span class="rk-bitem__grip"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-grip"></use></svg></span>
+								<span class="rk-bitem__main">
+									<svg class="rk-icon rk-bitem__icon"><use href="../src/icons/sprite.svg#rk-search"></use></svg>
+									<span class="rk-bitem__text"><span class="rk-bitem__label">فرم جستجو</span></span>
+								</span>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<div class="rk-zone is-empty">
+					<span class="rk-zone__label">وسط — خالی</span>
+					<ul class="rk-zone__items"></ul>
+					<span class="rk-zone__placeholder">اینجا رها کنید</span>
+				</div>
+
+				<div class="rk-zone is-target">
+					<span class="rk-zone__label">چپ — هدف رهاکردن</span>
+					<ul class="rk-zone__items">
+						<li class="rk-sortable">
+							<div class="rk-bitem">
+								<span class="rk-bitem__grip"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-grip"></use></svg></span>
+								<span class="rk-bitem__main">
+									<svg class="rk-icon rk-bitem__icon"><use href="../src/icons/sprite.svg#rk-phone"></use></svg>
+									<span class="rk-bitem__text"><span class="rk-bitem__label">شماره تماس</span></span>
+								</span>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<p class="demo-note">
+				پالت حاشیهٔ خط‌چین ندارد چون مبدأ است نه مقصد — خط‌چین در این بوم یعنی «اینجا می‌شود چیزی رها کرد».
+				ارتفاع کمینهٔ ناحیه ثابت است؛ ناحیه‌ای که با خالی‌شدن جمع شود، هدفی می‌سازد که نمی‌شود در آن چیزی رها کرد.
+			</p>
+		</div>
+
+		<div class="demo-panel">
+			<div class="demo-row">
+				<span class="demo-label">حالت‌های چیپ</span>
+			</div>
+
+			<div class="rk-zone" style="max-width:420px">
+				<span class="rk-zone__label">سطر اصلی — راست</span>
+				<ul class="rk-zone__items">
+					<li class="rk-sortable">
+						<div class="rk-bitem is-selected">
+							<span class="rk-bitem__grip"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-grip"></use></svg></span>
+							<button type="button" class="rk-bitem__main" aria-pressed="true">
+								<svg class="rk-icon rk-bitem__icon"><use href="../src/icons/sprite.svg#rk-menu"></use></svg>
+								<span class="rk-bitem__text">
+									<span class="rk-bitem__label">منو / مگامنو</span>
+									<span class="rk-bitem__description">منوی اصلی</span>
+								</span>
+							</button>
+							<span class="rk-bitem__actions">
+								<button class="rk-button rk-button--secondary rk-button--sm rk-button--icon-only" type="button" aria-label="تنظیمات">
+									<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-settings"></use></svg>
+								</button>
+								<button class="rk-button rk-button--secondary rk-button--sm rk-button--icon-only" type="button" aria-label="عملیات">
+									<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-more-vertical"></use></svg>
+								</button>
+								<button class="rk-button rk-button--secondary rk-button--sm rk-button--icon-only" type="button" aria-label="حذف">
+									<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-close"></use></svg>
+								</button>
+							</span>
+						</div>
+					</li>
+
+					<li class="rk-sortable">
+						<div class="rk-bitem is-hidden">
+							<span class="rk-bitem__grip"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-grip"></use></svg></span>
+							<span class="rk-bitem__main">
+								<svg class="rk-icon rk-bitem__icon"><use href="../src/icons/sprite.svg#rk-cart"></use></svg>
+								<span class="rk-bitem__text"><span class="rk-bitem__label">سبد خرید</span></span>
+							</span>
+							<svg class="rk-icon rk-icon--sm rk-bitem__hidden-glyph" role="img" aria-label="پنهان"><use href="../src/icons/sprite.svg#rk-eye-off"></use></svg>
+							<span class="rk-bitem__actions">
+								<button class="rk-button rk-button--secondary rk-button--sm rk-button--icon-only" type="button" aria-label="حذف">
+									<svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-close"></use></svg>
+								</button>
+							</span>
+						</div>
+					</li>
+
+					<li class="rk-sortable is-dragging">
+						<div class="rk-bitem">
+							<span class="rk-bitem__grip"><svg class="rk-icon rk-icon--sm"><use href="../src/icons/sprite.svg#rk-grip"></use></svg></span>
+							<span class="rk-bitem__main">
+								<svg class="rk-icon rk-bitem__icon"><use href="../src/icons/sprite.svg#rk-user"></use></svg>
+								<span class="rk-bitem__text"><span class="rk-bitem__label">حساب کاربری — در حال کشیدن</span></span>
+							</span>
+						</div>
+					</li>
+				</ul>
+			</div>
+
+			<p class="demo-note">
+				آیتمی که کشیده می‌شود در جای اصلی‌اش کم‌رنگ می‌ماند و حذف نمی‌شود؛ حذف‌شدنش باعث می‌شود بقیه بپرند و کاربر جای اولیه را گم کند.
+				دکمه‌های عملیات تا وقتی موس روی چیپ نرفته کم‌رنگ‌اند نه ناپیدا — روی دستگاه لمسی که
+				<span class="rk-mono">hover</span> ندارد، همیشه پررنگ‌اند.
+			</p>
 		</div>
 	</section>
 
@@ -1317,6 +1698,208 @@
 	} );
 
 	window.rkGuard = guard; // برای آزمودن از کنسول
+</script>
+
+<script>
+	/*
+	 * منو و انتخاب قطعه‌ای — رفتار نمایشی.
+	 *
+	 * در ری‌اکت این‌ها را خود کامپوننت‌ها می‌دهند (`Dropdown` وردپرس برای منو،
+	 * و `SegmentedControl` برای پیمایش کلیدی). اینجا چون صفحه مارک‌آپ ساده
+	 * است، همان رفتار کوتاه دستی نوشته شده تا معلوم شود کلاس‌ها روی مارک‌آپ
+	 * غیرری‌اکتی هم کامل کار می‌کنند.
+	 */
+
+	/* ---------- منو ---------- */
+
+	const closeAllMenus = ( except ) => {
+		document.querySelectorAll( '[data-rk-menu]' ).forEach( ( wrap ) => {
+			if ( wrap === except ) {
+				return;
+			}
+			wrap.querySelector( '.rk-menu' ).hidden = true;
+			wrap
+				.querySelector( '[data-rk-menu-toggle]' )
+				.setAttribute( 'aria-expanded', 'false' );
+		} );
+	};
+
+	document.querySelectorAll( '[data-rk-menu]' ).forEach( ( wrap ) => {
+		const toggle = wrap.querySelector( '[data-rk-menu-toggle]' );
+		const menu = wrap.querySelector( '.rk-menu' );
+
+		toggle.addEventListener( 'click', () => {
+			const open = menu.hidden;
+			closeAllMenus( wrap );
+			menu.hidden = ! open;
+			toggle.setAttribute( 'aria-expanded', String( open ) );
+			if ( open ) {
+				menu.focus();
+			}
+		} );
+
+		// همان پیمایشی که DropdownMenu.js دارد: کلید جهت، Home و End.
+		menu.addEventListener( 'keydown', ( e ) => {
+			if ( 'Escape' === e.key ) {
+				menu.hidden = true;
+				toggle.setAttribute( 'aria-expanded', 'false' );
+				toggle.focus();
+				return;
+			}
+
+			const keys = [ 'ArrowDown', 'ArrowUp', 'Home', 'End' ];
+			if ( ! keys.includes( e.key ) ) {
+				return;
+			}
+
+			const items = [ ...menu.querySelectorAll(
+				'[role^="menuitem"]:not([disabled])'
+			) ];
+			if ( ! items.length ) {
+				return;
+			}
+
+			e.preventDefault();
+			const last = items.length - 1;
+			const at = items.indexOf( document.activeElement );
+			let next;
+
+			if ( 'Home' === e.key ) {
+				next = 0;
+			} else if ( 'End' === e.key ) {
+				next = last;
+			} else if ( -1 === at ) {
+				next = 'ArrowDown' === e.key ? 0 : last;
+			} else {
+				const step = 'ArrowDown' === e.key ? 1 : -1;
+				next = ( at + step + items.length ) % items.length;
+			}
+
+			items[ next ].focus();
+		} );
+	} );
+
+	document.addEventListener( 'click', ( e ) => {
+		if ( ! e.target.closest( '[data-rk-menu]' ) ) {
+			closeAllMenus( null );
+		}
+	} );
+
+	/* ---------- انتخاب قطعه‌ای ---------- */
+
+	document.querySelectorAll( '[data-rk-segmented]' ).forEach( ( group ) => {
+		const options = [ ...group.querySelectorAll( '.rk-segmented__option' ) ];
+
+		const select = ( index ) => {
+			options.forEach( ( option, i ) => {
+				const on = i === index;
+				option.classList.toggle( 'is-selected', on );
+				option.setAttribute( 'aria-checked', String( on ) );
+				option.tabIndex = on ? 0 : -1;
+			} );
+			options[ index ].focus();
+		};
+
+		const move = ( from, step ) => {
+			let index = from;
+			for ( let attempt = 0; attempt < options.length; attempt++ ) {
+				index = ( index + step + options.length ) % options.length;
+				if ( ! options[ index ].disabled ) {
+					select( index );
+					return;
+				}
+			}
+		};
+
+		options.forEach( ( option, index ) => {
+			option.addEventListener( 'click', () => select( index ) );
+
+			option.addEventListener( 'keydown', ( e ) => {
+				// راست‌به‌چپ: ArrowLeft بعدی است، ArrowRight قبلی.
+				switch ( e.key ) {
+					case 'ArrowLeft':
+					case 'ArrowDown':
+						e.preventDefault();
+						move( index, 1 );
+						break;
+					case 'ArrowRight':
+					case 'ArrowUp':
+						e.preventDefault();
+						move( index, -1 );
+						break;
+					case 'Home':
+						e.preventDefault();
+						move( -1, 1 );
+						break;
+					case 'End':
+						e.preventDefault();
+						move( 0, -1 );
+						break;
+					default:
+				}
+			} );
+		} );
+	} );
+</script>
+
+<script type="module">
+	// همان توضیح بالا دربارهٔ formGuard اینجا هم صادق است: این صفحه مستقیم از
+	// src می‌خواند، پس شکل سراسریِ باندل form-guard/otp-input را نمی‌آزماید.
+	// سنجش واقعی‌شان در scripts/copy-assets.js است.
+	import attachOtpInput from '../src/utils/otpInput.js';
+
+	const status = document.getElementById( 'otp-demo-status' );
+	const errorEl = document.getElementById( 'otp-demo-error' );
+	const container = document.getElementById( 'otp-demo' );
+
+	// فقط برای دکمهٔ «شبیه‌سازی کد اشتباه» — تشخیص می‌دهد که تکمیل‌شدن بعدی
+	// باید به‌جای مسیر موفق، مسیر خطا را نشان بدهد.
+	let simulateFail = false;
+
+	const otp = attachOtpInput( container, {
+		webOtp: false, // در صفحهٔ نمایشی پیامک واقعی نمی‌رسد
+		onChange: ( value ) => {
+			if ( ! simulateFail ) {
+				errorEl.hidden = true;
+				container.classList.remove( 'rk-otp--error' );
+			}
+			status.textContent = value
+				? `${ value.length } از ۵ رقم — در انتظار بقیه…`
+				: 'در انتظار تایپ کد…';
+		},
+		onComplete: ( value ) => {
+			if ( simulateFail ) {
+				simulateFail = false;
+				container.classList.add( 'rk-otp--error' );
+				errorEl.hidden = false;
+				status.textContent = 'در انتظار تایپ کد…';
+				otp.shake();
+				setTimeout( () => otp.clear(), 700 );
+				return;
+			}
+
+			status.textContent = `کد کامل شد (${ value }) — در حال بررسی…`;
+			container.classList.add( 'rk-otp--busy' );
+			container
+				.querySelectorAll( '.rk-otp__box' )
+				.forEach( ( b ) => ( b.disabled = true ) );
+
+			// اینجا فقط شبیه‌سازی است؛ در پلاگین واقعی همین لحظه یک fetch به
+			// نقطهٔ پایانی تأیید کد می‌رود — دقیقاً همین‌جا، توی onComplete.
+			setTimeout( () => {
+				container.classList.remove( 'rk-otp--busy' );
+				container
+					.querySelectorAll( '.rk-otp__box' )
+					.forEach( ( b ) => ( b.disabled = false ) );
+				status.textContent = 'تأیید شد — در حال انتقال…';
+			}, 900 );
+		},
+	} );
+
+	document.getElementById( 'otp-demo-fail' ).addEventListener( 'click', () => {
+		simulateFail = true;
+		otp.setValue( '91100' );
+	} );
 </script>
 </body>
 </html>

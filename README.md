@@ -168,6 +168,8 @@ module.exports = {
 | `Select` | `BaseControl` | `options` (آرایه یا نگاشت)، `value`، `onChange`، `size`، `auto`، `error` |
 | `Toggle` | `FormToggle` | `checked`، `onChange`، `label`، `help`، `reverse`، `showState` |
 | `FormRow` | — | `label`، `htmlFor`، `help`، `error`، `required`، `stacked` |
+| `OtpInput` | — | `length`، `value`، `onChange`، `onComplete`، `error`، `isBusy`، `masked`، `webOtp` |
+| `SegmentedControl` | — | `options`، `value`، `onChange`، `size`، `iconOnly`، `isFullWidth` |
 
 ### ظرف‌ها
 
@@ -187,6 +189,7 @@ module.exports = {
 | `Toolbar` | — | `attached` (+ `ToolbarSpacer`، `ToolbarGroup`) |
 | `Tabs` | — | `items`، `active`، `onSelect`، `hrefFor` (+ `TabPanel`) |
 | `VerticalTabs` | — | `items` (سلسله‌مراتبی)، `active`، `onSelect`، `hrefFor`، `searchable`، `sticky` (+ `VerticalTabsPanel`) |
+| `DropdownMenu` | `Dropdown` | `label`، `icon`، `items`، `showLabel`، `placement`، `variant`، `size` |
 
 ### بازخورد
 
@@ -197,6 +200,7 @@ module.exports = {
 | `StatTile` | — | `value`، `label`، `hint`، `status` |
 | `EmptyState` | — | `icon`، `title`، `description`، `actions`، `inset` |
 | `CodeBlock` | — | `label`، `value`، `light`، `inline` |
+| `Tooltip` | — | `text`، `shortcut`، `placement`، `disabled` |
 
 کامپوننت‌ها از پایه بازنویسی نشده‌اند؛ فقط لایهٔ ظاهری‌شان با توکن‌ها عوض شده تا
 رفتار دسترس‌پذیری و مدیریت فوکوسِ خود وردپرس دست‌نخورده بماند.
@@ -414,6 +418,162 @@ guard.reset();
 وقتی از چند صد فیلد گذشتید، قدم بعدی REST است: هر بخش با یک `PATCH` جدا ذخیره
 شود. آن‌وقت `max_input_vars` اصلاً در مسیر نیست، چون بدنه JSON است نه فرم.
 
+### ورود کد یک‌بارمصرف
+
+`OtpInput` برای صفحهٔ ورود پیامکی است — چند جعبهٔ تک‌رقمی که با هم یک کد
+می‌سازند، با هر رفتاری که از یک ورودی OTP خوب انتظار می‌رود:
+
+- تایپ یک رقم، خودکار به جعبهٔ بعدی می‌رود.
+- Backspace روی جعبهٔ خالی، جعبهٔ قبلی را پاک می‌کند و به آن برمی‌گردد؛ روی
+  جعبهٔ پر، فقط همان‌جا را پاک می‌کند — رفتار پیش‌فرض یک فیلد متنی معمولی.
+- فلش چپ/راست، Home/End بین جعبه‌ها حرکت می‌کنند. جهت گروه همیشه LTR است، حتی
+  داخل صفحهٔ راست‌به‌چپ — کد یک‌بارمصرف رشتهٔ رقمی است، نه متن؛ همان قاعده‌ای
+  که NumberField و ستون‌های `__mono` جدول دارند.
+- پیست کل کد را پخش می‌کند؛ رقم فارسی و عربی هم خودکار به لاتین تبدیل می‌شود —
+  کاربری که کیبوردش فارسی است نباید تفاوتی حس کند.
+- **[WebOTP](https://web.dev/articles/web-otp)**: روی مرورگرهایی که پشتیبانی
+  می‌کنند (عمدتاً کروم اندروید)، کد از پیامک خودکار خوانده می‌شود — کاربر اصلاً
+  چیزی تایپ نمی‌کند. پیامک باید طبق قرارداد WebOTP باشد، خط آخرش:
+
+  ```
+  کد ورود شما: ۱۲۳۴۵
+  @rahkarnet.com #12345
+  ```
+
+  دامنه باید همان دامنهٔ صفحه باشد؛ این را سمت بک‌اندِ ارسال پیامک تنظیم
+  کنید. اگر پیامک این قالب را نداشته باشد یا مرورگر پشتیبانی نکند، کاربر مثل
+  همیشه دستی تایپ می‌کند — امن است که همیشه روشن بماند (`webOtp` پیش‌فرض `true`
+  است).
+
+```jsx
+const [ code, setCode ] = useState( '' );
+const [ error, setError ] = useState( '' );
+const [ verifying, setVerifying ] = useState( false );
+
+<OtpInput
+	length={ 5 }
+	value={ code }
+	onChange={ ( v ) => {
+		setCode( v );
+		setError( '' );
+	} }
+	onComplete={ async ( v ) => {
+		setVerifying( true );
+		const ok = await verifyOtp( v );
+		setVerifying( false );
+		if ( ! ok ) {
+			setError( 'کد وارد‌شده درست نیست.' );
+			setCode( '' ); // جعبه‌ها پاک می‌شوند و فوکوس به اول برمی‌گردد
+		}
+	} }
+	error={ error }
+	isBusy={ verifying }
+	label="کد تأیید"
+	help="کد ۵ رقمی پیامک‌شده را وارد کنید."
+/>
+```
+
+`onComplete` **edge-triggered** است: فقط در گذار از ناقص به کامل صدا زده
+می‌شود. اگر کد رد شود و `error` را ست کنید، همان مقدار کامل در `value` می‌ماند
+ولی `onComplete` دوباره صدا زده نمی‌شود — تا وقتی کاربر واقعاً چیزی عوض کند.
+`error` هم‌زمان یک لرزش کوتاه روی جعبه‌ها می‌زند؛ بازخورد لمسیِ همان لحظه، جدا
+از خودِ پیام خطا.
+
+**به‌صورت فایل مستقل هم ساخته می‌شود** — دقیقاً همان استدلال `attachFormGuard`:
+صفحهٔ ورود پیامکی مشتری‌محور و پیش از احراز هویت است، نباید react و
+wp-components را بکشد. `build/otp-input.js` حدود چند کیلوبایت است و روی
+مارک‌آپی کار می‌کند که PHP چاپ کرده:
+
+```php
+Rahkar_UI::enqueue_otp_input();
+```
+
+```html
+<div class="rk-otp" dir="ltr" id="otp">
+	<input class="rk-otp__box" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ۱ از ۵">
+	<input class="rk-otp__box" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="رقم ۲ از ۵">
+	<!-- … به تعداد ارقام کد … -->
+</div>
+```
+
+```js
+const otp = window.rahkarUI.otpInput( document.getElementById( 'otp' ), {
+	autoSubmitForm: true, // وقتی کامل شد، خودش form.requestSubmit() می‌زند
+} );
+```
+
+طول کد از تعداد همین جعبه‌ها خوانده می‌شود، نه از یک گزینهٔ جدا — یک منبع
+حقیقت، تا مارک‌آپ و رفتار هیچ‌وقت از هم عقب نیفتند. منطق پیشروی/پیست از همان
+جایی می‌آید که `OtpInput` ری‌اکت استفاده می‌کند (`src/utils/otpCore.js`)، پس
+رفتار دو پیاده‌سازی هیچ‌وقت از هم جدا نمی‌افتد.
+
+| متد | کار |
+|---|---|
+| `getValue()` | مقدار فعلی (ممکن است ناقص باشد) |
+| `setValue( v )` | مقدار را برنامه‌ریزی‌شده تنظیم می‌کند |
+| `clear()` | پاک می‌کند و فوکوس را به جعبهٔ اول می‌برد |
+| `shake()` | لرزش «کد اشتباه بود»؛ بعدش خودتان `clear()` را صدا بزنید |
+| `focus( index? )` | فوکوس روی جعبهٔ داده‌شده، یا اولین جعبهٔ خالی |
+| `detach()` | برداشتن شنونده‌ها و لغو درخواست WebOTP در جریان |
+
+در [صفحهٔ نمایشی](demo/index.html)، بخش «ورود کد یک‌بارمصرف» زنده است: کد را
+تایپ یا پیست کنید تا سابمیت شبیه‌سازی‌شده را ببینید، یا دکمهٔ «شبیه‌سازی کد
+اشتباه» را بزنید تا لرزش و حالت خطا را ببینید.
+
+### منو، راهنما و انتخاب قطعه‌ای
+
+این سه برای بوم ویرایش ساخته شده‌اند ([`BUILDER.md`](BUILDER.md))، ولی هیچ‌کدام
+به بوم گره نخورده‌اند و در صفحهٔ تنظیمات هم جا دارند — به همین دلیل در باندل
+اصلی‌اند نه در باندل جدای بیلدر.
+
+```jsx
+<DropdownMenu
+	label="عملیات سطر"
+	items={ [
+		{ key: 'duplicate', label: 'تکثیر سطر', icon: 'duplicate', hint: 'Ctrl+D', onClick: duplicate },
+		{ key: 'hide', label: 'پنهان‌کردن', icon: 'eye-off', onClick: hide, closeOnClick: false },
+		{ key: 'zones', heading: 'انتقال به', separatorBefore: true },
+		{ key: 'start', label: 'راست', selected: zone === 'start', onClick: () => move( 'start' ) },
+		{ key: 'center', label: 'وسط', selected: zone === 'center', onClick: () => move( 'center' ) },
+		{ key: 'remove', label: 'حذف سطر', icon: 'trash', destructive: true, separatorBefore: true, onClick: remove },
+	] }
+/>
+
+<Tooltip text="موقتاً از سربرگ بردار" shortcut="H">
+	<Button icon="eye-off" aria-label="پنهان" />
+</Tooltip>
+
+<SegmentedControl
+	label="ترازبندی"
+	value={ align }
+	onChange={ setAlign }
+	options={ [
+		{ value: 'start', label: 'راست' },
+		{ value: 'center', label: 'وسط' },
+		{ value: 'end', label: 'چپ' },
+	] }
+/>
+```
+
+سه نکته که در سکوت خراب می‌شوند اگر رعایت نشوند:
+
+**۱. گزینهٔ دارای وضعیت، `menuitem` نیست.** اگر روی گزینه `selected` بگذارید،
+`DropdownMenu` نقشش را `menuitemradio` می‌کند. روی `menuitem` خالی، صفت
+`aria-checked` اصلاً معتبر نیست و صفحه‌خوان نادیده‌اش می‌گیرد — یعنی کاربر
+صفحه‌خوان هیچ‌وقت نمی‌فهمد کدام گزینه فعال است.
+
+**۲. `Tooltip` تشخیص لبهٔ صفحه ندارد.** موقعیت‌یابی‌اش کامل CSS است و هیچ
+جاوااسکریپتی اجرا نمی‌کند. داخل بوم و نوار ابزار — تنها جای استفاده‌اش —
+مشکلی پیش نمی‌آید؛ نزدیک لبه، `placement` را خودتان عوض کنید.
+
+**۳. `SegmentedControl` جایگزین `Select` نیست.** وقتی گزینه‌ها سه‌تا یا کمترند
+و مقایسه‌شان تصویری است از آن استفاده کنید. از پنج گزینه به بالا، نوار را پهن
+و بی‌قواره می‌کند و همان `Select` بهتر است.
+
+کلیدهای جهت در `SegmentedControl` راست‌به‌چپ‌اند: `ArrowLeft` یعنی بعدی و
+`ArrowRight` یعنی قبلی. `ArrowUp`/`ArrowDown` هم کار می‌کنند و مستقل از جهت‌اند.
+گزینهٔ غیرفعال در پیمایش رد می‌شود.
+
 ### مودال
 
 `Modal` روی مودال وردپرس سوار است، پس تلهٔ فوکوس، بازگرداندن فوکوس هنگام بستن،
@@ -455,10 +615,14 @@ const [ asking, setAsking ] = useState( false );
 <Icon name="alert" label="هشدار" />         // معنادار — با برچسب
 ```
 
-۲۵ آیکون در [`src/icons/sprite.svg`](src/icons/sprite.svg) به‌صورت اسپرایت است و
+۳۹ آیکون در [`src/icons/sprite.svg`](src/icons/sprite.svg) به‌صورت اسپرایت است و
 با `<use>` خوانده می‌شود، پس هر آیکون فقط یک‌بار دانلود می‌شود. نشانی اسپرایت را
 PHP هنگام enqueue داخل `window.rahkarUI.spriteUrl` می‌گذارد؛ خارج از وردپرس با
 `setSpriteUrl()` دستی تعیینش کنید.
+
+هر آیکون تازه باید هم در `sprite.svg` باشد و هم در `ICON_NAMES` داخل
+[`src/icons/Icon.js`](src/icons/Icon.js). اگر دومی جا بیفتد، آیکون کار می‌کند
+ولی در صفحهٔ نمایشی دیده نمی‌شود و هیچ خطایی هم نمی‌دهد.
 
 ---
 
@@ -548,6 +712,15 @@ PHP با `Rahkar_UI::logo_url()` در دسترس است. عمداً داخل ا�
 npm run demo      # → http://localhost:8080/demo/
 ```
 
+[`demo/builder.html`](demo/builder.html) یک سربرگ‌ساز **واقعاً کارکننده** است —
+با موس، لمس و کیبورد. چون بوم ری‌اکت است و صفحهٔ بالا مارک‌آپ ساده، این یکی
+بیلد جدای خودش را دارد:
+
+```bash
+npm run build:demo     # → demo/build/
+npm run demo           # → http://localhost:8080/demo/builder.html
+```
+
 اگر لاراگون/آپاچی دارید، این هم کار می‌کند:
 `http://localhost/rahkar-ui/demo/`
 
@@ -559,9 +732,9 @@ npm run demo      # → http://localhost:8080/demo/
 src/
 ├── tokens/       tokens.css + tokens.js  (منبع یگانهٔ حقیقت)
 ├── styles/       base.css + index.css (نقطهٔ ورود استایل)
-├── components/   یک پوشه برای هر کامپوننت: JS + CSS + index (۱۹ کامپوننت)
+├── components/   یک پوشه برای هر کامپوننت: JS + CSS + index (۲۴ کامپوننت)
 ├── icons/        sprite.svg + Icon.js
-└── utils/        cx.js + formGuard.js
+└── utils/        cx.js، formGuard.js، otpInput.js، otpCore.js، otpDigits.js، webOtp.js
 assets/brand/     نشان برند
 php/              بارگذارندهٔ مشترک + نمونهٔ اتصال
 demo/             صفحهٔ نمایشی داخلی
@@ -578,6 +751,163 @@ webpack.config.js خروجی library روی window و حذف کپی چپ‌به�
 
 اگر پلاگینی دارید که رابط کاربری خودش را ساخته، [`MIGRATION.md`](MIGRATION.md)
 نگاشت کلاس‌به‌کلاس، ترتیب پیشنهادی کار، و تله‌هایی که باید حواستان باشد را دارد.
+
+---
+
+## لایهٔ بیلدر
+
+کامپوننت‌های بالا همه برای صفحهٔ تنظیمات‌اند. بوم ویرایش — سربرگ‌ساز و بعدتر
+صفحه‌محصول‌ساز — لایهٔ جدای خودش را دارد. نقشهٔ راه و تصمیم‌های معماری در
+[`BUILDER.md`](BUILDER.md).
+
+| کامپوننت | کار |
+|---|---|
+| `DragDropProvider` | ظرف بیرونی. `onMove`، `onAdd`، `onRemove`، `canDrop`، `renderOverlay` |
+| `SortableZone` | ناحیهٔ رهاکردن + لیست مرتب‌شونده |
+| `SortableItem` | پوشش یک آیتم؛ پراپ‌های دستگیره را با context پایین می‌دهد |
+| `BuilderItem` | چیپ ویجت: دستگیره، آیکون، برچسب، نشان، تنظیمات، منو، حذف |
+| `BuilderRow` | سطر بوم: سرتیتر، سوییچ فعال، منوی عملیات، جمع‌شونده |
+| `BuilderLayout` | پالت \| بوم \| بازرس؛ در عرض کم بازرس روی بوم می‌نشیند |
+| `SaveBar` | نوار چسبان پایین: نشان «ذخیره‌نشده»، ذخیره، بازگرداندن |
+
+### باندل جدا — و چرا
+
+`@dnd-kit` حدود ۴۰ کیلوبایت است. اگر داخل باندل اصلی می‌رفت، هر پلاگینی که
+فقط یک صفحهٔ تنظیمات دارد باید برای قابلیتی هزینه می‌داد که هرگز صدا نمی‌زند.
+پس روی `window.rahkarUI.builder` می‌نشیند، با فایل CSS جدای خودش، و به
+`rahkar-ui` وابسته است:
+
+```php
+Rahkar_UI::enqueue();   // اول دیزاین سیستم
+
+wp_enqueue_script(
+	'my-header-builder',
+	plugin_dir_url( __FILE__ ) . 'build/builder-app.js',
+	array( 'rahkar-ui-builder' ),   // خودش rahkar-ui را می‌کشد
+	'1.0.0',
+	true
+);
+```
+
+وابستگی یک‌طرفه است و باید بماند: بیلدر از دیزاین سیستم برمی‌دارد، نه برعکس.
+یک `export` اشتباه در `src/index.js` کافی است تا کل dnd-kit به باندل اصلی
+بیاید — بی‌هیچ خطایی. `ForbidModulesInEntry` در `webpack.config.js` همین را
+می‌گیرد و بیلد را می‌شکند.
+
+### شکل داده
+
+```jsx
+const [ zones, setZones ] = useState( {
+	'main.start': [ { key: 'logo', label: 'لوگو', icon: 'image' } ],
+	'main.end': [ { key: 'phone', label: 'شماره تماس', icon: 'phone' } ],
+} );
+
+<DragDropProvider
+	onMove={ ( { from, to } ) => setZones( ( prev ) => applyMove( prev, from, to ) ) }
+	onAdd={ ( { item, to } ) => setZones( ( prev ) => ( {
+		...prev,
+		[ to.zone ]: insertAt( prev[ to.zone ], { ...item, key: uniqueKey( item.key ) }, to.index ),
+	} ) ) }
+>
+	<SortableZone
+		id="palette"
+		label="کامپوننت‌ها"
+		clone
+		items={ palette }
+		renderItem={ ( item ) => <BuilderItem icon={ item.icon } label={ item.label } compact /> }
+	/>
+
+	<SortableZone
+		id="main.start"
+		label="راست"
+		items={ zones[ 'main.start' ] }
+		renderItem={ ( item ) => (
+			<BuilderItem
+				icon={ item.icon }
+				label={ item.label }
+				onSettings={ () => openInspector( item.key ) }
+				onRemove={ () => remove( 'main.start', item.key ) }
+			/>
+		) }
+	/>
+</DragDropProvider>
+```
+
+`moveWithin`، `insertAt` و `removeAt` از همین باندل بیرون می‌آیند و همان چند
+خط تکراریِ تغییر آرایه را آماده دارند.
+
+### چهار چیزی که در سکوت خراب می‌شوند
+
+**۱. `key` باید داخل ناحیهٔ خودش یکتا باشد.** شناسهٔ درگ از ترکیب نام ناحیه و
+کلید ساخته می‌شود، پس یک ویجت می‌تواند هم‌زمان در دو ناحیه باشد. ولی دو آیتم
+با یک کلید در **یک** ناحیه، شناسهٔ یکسان می‌گیرند و dnd-kit همیشه سراغ اولی
+می‌رود — آیتم دوم اصلاً جابه‌جا نمی‌شود. کامپوننت در کنسول خطا می‌دهد.
+
+**۲. شناسهٔ ناحیه نباید `::` داشته باشد.** همان جداکننده است؛ اگر داشته باشد،
+ناحیه از آیتم قابل تشخیص نیست. این هم در کنسول خطا می‌دهد.
+
+**۳. معنی `to.index` در دو حالت فرق دارد.** داخل یک ناحیه، جایگاه **نهایی**
+آیتم است (همان چیزی که `moveWithin` می‌خواهد). بین دو ناحیه، یعنی «پیش از
+آیتمی که اکنون در این جایگاه است» (همان چیزی که `insertAt` می‌خواهد). رها
+کردن روی فضای خالی ناحیه، `items.length` می‌دهد.
+
+**۴. `renderItem` برای overlay هم صدا زده می‌شود.** آیتمی که زیر نشانگر
+می‌آید از همین تابع ساخته می‌شود و آرگومان دومش `overlay: true` دارد. اگر
+داخلش کاری وابسته به جایگاه می‌کنید، این را در نظر بگیرید — یا `renderOverlay`
+جدا بدهید.
+
+### کیبورد — و منویی که خودش ساخته می‌شود
+
+مرتب‌سازی داخل یک ناحیه با کیبورد کار می‌کند (سنسور کیبورد dnd-kit)، ولی رفتن
+به ناحیهٔ دیگر با کلید جهت قابل اتکا نیست — حتی در خود dnd-kit.
+
+پس `BuilderItem` خودش منوی «یک پله بالاتر / یک پله پایین‌تر / انتقال به…» را
+می‌سازد. لازم نیست چیزی بدهید؛ با `moveMenu={ false }` خاموش می‌شود، ولی فقط
+وقتی خاموشش کنید که راه دیگری برای کیبورد گذاشته‌اید.
+
+نام ناحیه‌ها در آن منو با نام سطرشان یکتا می‌شود: «سطر موبایل › وسط»، نه فقط
+«وسط». اگر `SortableZone` داخل یک `BuilderRow` باشد این خودکار است. بیرون از
+`BuilderRow`، نام ناحیه همان `label` خودش می‌ماند — و اگر دو ناحیهٔ هم‌نام
+داشته باشید، کاربر صفحه‌خوان نمی‌تواند از هم تشخیصشان بدهد.
+
+### پوستهٔ بوم
+
+```jsx
+<BuilderLayout
+	palette={ <Palette /> }
+	inspector={ selected && <WidgetSettings item={ selected } /> }
+	inspectorOpen={ !! selected }
+	onInspectorClose={ () => setSelected( null ) }
+>
+	<BuilderRow
+		title="سطر اصلی — دسکتاپ"
+		enabled={ row.enabled }
+		onToggle={ setEnabled }
+		menu={ [ { key: 'clear', label: 'خالی‌کردن سطر', destructive: true, onClick: clear } ] }
+	>
+		{ /* ناحیه‌ها */ }
+	</BuilderRow>
+
+	<SaveBar dirty={ dirty } onSave={ save } onDiscard={ discard } />
+</BuilderLayout>
+```
+
+`BuilderRow` دو حالت دارد که با هم اشتباه می‌شوند: **جمع‌شده** فقط نمایش است،
+**غیرفعال** یعنی سطر اصلاً رندر نمی‌شود. سطر غیرفعال کم‌رنگ می‌شود ولی
+محتوایش دست‌نخورده و قابل ویرایش می‌ماند، چون چیدن یک سطر پیش از روشن‌کردنش
+کار متداولی است.
+
+بدنهٔ سطر جمع‌شده با `hidden` پنهان می‌شود نه با حذف از درخت. اگر unmount
+می‌شد، ناحیه‌هایش از رجیستری می‌افتادند و کشیدن به سطر جمع‌شده — و گزینه‌اش در
+منوی «انتقال به» — بی‌صدا از کار می‌افتاد.
+
+`BuilderLayout` نقطهٔ شکست را با container query می‌سنجد نه media query، چون
+عرض پیشخوان وردپرس با عرض پنجره یکی نیست: منوی مدیریت باز و جمع می‌شود.
+
+`SaveBar` خودش هنگام بستن صفحه هشدار می‌دهد اگر `dirty` باشد. در نقشهٔ راه
+نوشته بودیم این کار را به `attachFormGuard` بسپاریم؛ سر پیاده‌سازی معلوم شد
+جور نیست — آن ابزار یک `<form>` واقعی می‌خواهد و خودش فیلدها را می‌پاید، ولی
+در بوم ری‌اکتی وضعیت «ذخیره‌نشده» را مصرف‌کننده می‌داند نه DOM.
 
 ---
 

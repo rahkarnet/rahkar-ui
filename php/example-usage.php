@@ -22,7 +22,7 @@ add_action(
 	'plugins_loaded',
 	function () {
 		Rahkar_UI::register(
-			'0.2.0',                                        // نسخهٔ دیزاین سیستم
+			'0.4.0',                                        // نسخهٔ دیزاین سیستم
 			plugin_dir_path( __FILE__ ) . 'vendor/rahkar-ui/',
 			plugin_dir_url( __FILE__ ) . 'vendor/rahkar-ui/',
 			'rahkar-shipping'                                // نام پلاگین شما
