@@ -1,0 +1,118 @@
+/**
+ * BuilderRow — سطر بوم
+ *
+ * سربرگ سطر خودش دکمهٔ باز/بسته است، پس باید در تمام عرضش قابل کلیک باشد —
+ * ولی سوییچ «فعال» و منوی عملیات بیرون از آن دکمه‌اند، وگرنه کلیک روی سوییچ
+ * سطر را هم جمع می‌کند.
+ */
+
+.rk-brow {
+	background-color: var(--rk-color-surface);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+	box-shadow: var(--rk-shadow-xs);
+}
+
+.rk-brow + .rk-brow {
+	margin-block-start: var(--rk-space-2);
+}
+
+/* ---------- سربرگ ---------- */
+
+.rk-brow__header {
+	display: flex;
+	gap: var(--rk-space-1);
+	align-items: center;
+	padding: var(--rk-space-1) var(--rk-space-15);
+	border-block-end:
+		var(--rk-border-width) solid
+		var(--rk-color-border-subtle);
+}
+
+.rk-brow__trigger {
+	display: flex;
+	flex: 1 1 auto;
+	gap: var(--rk-space-1);
+	align-items: center;
+	min-width: 0;
+	padding: var(--rk-space-05) var(--rk-space-0);
+	font-family: var(--rk-font-family);
+	text-align: start;
+	background: none;
+	border: 0;
+}
+
+button.rk-brow__trigger {
+	cursor: pointer;
+}
+
+.rk-brow__chevron {
+	flex: 0 0 auto;
+	color: var(--rk-color-text-muted);
+	transition: transform var(--rk-duration-fast) var(--rk-easing);
+}
+
+.rk-brow__heading {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.rk-brow__title {
+	overflow: hidden;
+	font-size: var(--rk-font-size-md);
+	font-weight: var(--rk-font-weight-bold);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-strong);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rk-brow__description {
+	font-size: var(--rk-font-size-xs);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-muted);
+}
+
+.rk-brow__aside {
+	display: flex;
+	flex: 0 0 auto;
+	gap: var(--rk-space-1);
+	align-items: center;
+}
+
+/* ---------- بدنه ---------- */
+
+.rk-brow__body {
+	padding: var(--rk-space-15);
+}
+
+.rk-brow__body[hidden] {
+	display: none;
+}
+
+/* ---------- حالت‌ها ---------- */
+
+/*
+ * جمع‌شده: فقط پیکان می‌چرخد. حاشیهٔ زیر سربرگ هم برداشته می‌شود، وگرنه یک
+ * خط بی‌دلیل زیر سطرِ بستهٔ خالی می‌ماند.
+ */
+.rk-brow.is-collapsed .rk-brow__chevron {
+	transform: rotate(-90deg);
+}
+
+.rk-brow.is-collapsed .rk-brow__header {
+	border-block-end-color: transparent;
+}
+
+/*
+ * غیرفعال: سطر رندر نمی‌شود، ولی محتوایش هنوز قابل ویرایش است — چیدن یک
+ * سطر پیش از روشن‌کردنش کار متداولی است. پس فقط کم‌رنگ، نه `pointer-events`.
+ */
+.rk-brow.is-disabled {
+	background-color: var(--rk-color-surface-sunken);
+}
+
+.rk-brow.is-disabled .rk-brow__body {
+	opacity: 0.55;
+}

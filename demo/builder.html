@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rahkar-ui — بوم بیلدر</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<!--
+	ترتیب مهم است. `style-app.css` استایل خودِ ‎@wordpress/components‎ است
+	(wp-scripts هر فایلی به نام style.css را جدا می‌کند) و `app.css` استایل
+	دیزاین سیستم. دومی باید بعد بیاید تا ظاهر ما غالب شود.
+-->
+<link rel="stylesheet" href="build/style-app.css">
+<link rel="stylesheet" href="build/app.css">
+<style>
+	.demo-head {
+		max-width: 1200px;
+		margin-inline: auto;
+		margin-block-end: var(--rk-space-3);
+	}
+
+	.demo-head h1 {
+		margin: 0 0 var(--rk-space-1);
+		font-size: var(--rk-font-size-2xl);
+		font-weight: var(--rk-font-weight-bold);
+		color: var(--rk-color-text-strong);
+	}
+
+	.demo-head p {
+		max-width: 70ch;
+		margin: 0 0 var(--rk-space-1);
+		font-size: var(--rk-font-size-sm);
+		line-height: var(--rk-line-height-normal);
+		color: var(--rk-color-text-muted);
+	}
+
+	#rk-demo-root {
+		max-width: 1200px;
+		margin-inline: auto;
+	}
+</style>
+</head>
+<body class="rk-root">
+
+<div class="demo-head">
+	<h1>بوم بیلدر — سربرگ‌ساز نمایشی</h1>
+	<p>
+		این صفحه برخلاف <span class="rk-mono">demo/index.html</span> واقعاً اجرا می‌شود:
+		بوم درگ‌ودراپ ری‌اکت است و بدون بیلد دیده نمی‌شود.
+		اول <span class="rk-mono">npm run build:demo</span>، بعد این صفحه.
+	</p>
+	<p>
+		<strong>با موس:</strong> ویجت‌ها را از پالت سمت راست به ناحیه‌ها بکشید، یا بینشان جابه‌جا کنید.
+		<strong>با کیبورد:</strong> با Tab روی دستگیرهٔ یک ویجت بروید و کلید فاصله را بزنید، بعد با کلیدهای
+		جهت جابه‌جا کنید و دوباره فاصله را بزنید. برای رفتن به ناحیهٔ دیگر، منوی سه‌نقطهٔ ویجت
+		گزینهٔ «انتقال به» دارد — کلید جهت بین ناحیه‌ها قابل اتکا نیست.
+	</p>
+</div>
+
+<div id="rk-demo-root"></div>
+
+<script src="build/app.js"></script>
+</body>
+</html>

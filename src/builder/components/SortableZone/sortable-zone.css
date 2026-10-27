@@ -1,0 +1,111 @@
+/**
+ * SortableZone — ناحیهٔ رهاکردن
+ *
+ * ناحیه سه حالت دارد و هر سه باید در یک نگاه از هم جدا باشند: عادی، خالی، و
+ * هدفِ رهاکردن. حالت سوم با رنگ برند نشان داده می‌شود چون تنها لحظه‌ای است
+ * که کاربر واقعاً منتظر بازخورد است.
+ *
+ * ارتفاع کمینه عمداً ثابت است: ناحیه‌ای که با خالی‌شدن جمع می‌شود، هدفی
+ * می‌سازد که نمی‌شود چیزی را در آن رها کرد.
+ */
+
+.rk-zone {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--rk-space-1);
+	min-height: var(--rk-zone-min-height);
+	padding: var(--rk-space-1);
+	background-color: var(--rk-color-surface-sunken);
+	border: var(--rk-border-width) dashed var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+	transition:
+		background-color var(--rk-duration-fast) var(--rk-easing),
+		border-color var(--rk-duration-fast) var(--rk-easing);
+}
+
+.rk-zone__label {
+	font-size: var(--rk-font-size-2xs);
+	font-weight: var(--rk-font-weight-medium);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-muted);
+}
+
+.rk-zone__items {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rk-space-05);
+	margin: var(--rk-space-0);
+	padding: var(--rk-space-0);
+	list-style: none;
+}
+
+.rk-zone__placeholder {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	padding: var(--rk-space-1);
+	font-size: var(--rk-font-size-xs);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-disabled);
+	text-align: center;
+}
+
+/* ---------- جهت افقی ---------- */
+
+.rk-zone--horizontal > .rk-zone__items {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+/* ---------- پالت ---------- */
+
+/*
+ * پالت مبدأ است نه مقصد، پس حاشیهٔ خط‌چین ندارد: خط‌چین در این بوم یعنی
+ * «اینجا می‌شود چیزی رها کرد».
+ */
+.rk-zone--clone {
+	background-color: var(--rk-color-surface);
+	border-style: solid;
+}
+
+/* ---------- حالت‌ها ---------- */
+
+.rk-zone.is-target {
+	background-color: var(--rk-color-brand-50);
+	border-color: var(--rk-color-border-brand);
+}
+
+/* ---------- آیتم مرتب‌شونده ---------- */
+
+.rk-sortable {
+	position: relative;
+	list-style: none;
+}
+
+.rk-sortable--grabbable {
+	cursor: grab;
+}
+
+/*
+ * آیتمی که در حال کشیده‌شدن است در جای اصلی‌اش کم‌رنگ می‌ماند — نه حذف
+ * می‌شود و نه کامل دیده. حذف‌شدنش باعث می‌شود بقیه بپرند و کاربر جای اولیه
+ * را گم کند.
+ */
+.rk-sortable.is-dragging {
+	z-index: var(--rk-z-sticky);
+	opacity: 0.4;
+}
+
+/* ---------- آیتمی که زیر نشانگر می‌آید ---------- */
+
+.rk-drag-overlay {
+	cursor: grabbing;
+}
+
+.rk-drag-overlay .rk-bitem {
+	box-shadow: var(--rk-shadow-lg);
+	transform: rotate(-1deg);
+}

@@ -1,0 +1,134 @@
+/**
+ * BuilderLayout — پوستهٔ سه‌ستونی بوم
+ *
+ * نقطهٔ شکست با container query سنجیده می‌شود نه media query. دلیلش پیشخوان
+ * وردپرس است: منوی مدیریت باز یا جمع می‌شود و عرض واقعیِ صفحه با عرض پنجره
+ * یکی نیست. اگر با media query بسنجیم، در همان پنجره با منوی باز چیدمان
+ * می‌شکند و با منوی جمع نه — بدون اینکه کاربر بفهمد چرا.
+ */
+
+/*
+ * پوسته فقط container را می‌سازد و هیچ ظاهری ندارد.
+ *
+ * چرا جدا: یک عنصر نمی‌تواند container خودش را کوئری کند. اگر
+ * `container-type` روی `.rk-blayout` می‌ماند، هیچ‌کدام از قاعده‌های
+ * `@container` پایین که همان `.rk-blayout` را هدف می‌گیرند فعال نمی‌شدند و
+ * چیدمان برای همیشه تک‌ستونی می‌ماند — بدون هیچ خطایی.
+ */
+.rk-blayout-shell {
+	container-type: inline-size;
+}
+
+.rk-blayout {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--rk-space-2);
+	align-items: start;
+}
+
+.rk-blayout__palette {
+	position: sticky;
+	top: var(--rk-blayout-sticky-top);
+}
+
+.rk-blayout__canvas {
+	min-width: 0;
+}
+
+/* ---------- بازرس ---------- */
+
+.rk-blayout__inspector {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--rk-color-surface);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+	box-shadow: var(--rk-shadow-sm);
+}
+
+.rk-blayout__inspector-head {
+	display: flex;
+	gap: var(--rk-space-1);
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--rk-space-1) var(--rk-space-15);
+	border-block-end:
+		var(--rk-border-width) solid
+		var(--rk-color-border-subtle);
+}
+
+.rk-blayout__inspector-title {
+	margin: var(--rk-space-0);
+	font-size: var(--rk-font-size-sm);
+	font-weight: var(--rk-font-weight-bold);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-strong);
+}
+
+.rk-blayout__inspector-body {
+	flex: 1 1 auto;
+	padding: var(--rk-space-15);
+	overflow-y: auto;
+}
+
+/*
+ * در عرض بزرگ، بازرس یک ستون است نه کشو — بستنش معنا ندارد و دکمهٔ بستن
+ * فقط جا می‌گیرد. قاعدهٔ باریک پایین‌تر دوباره نشانش می‌دهد.
+ */
+.rk-blayout__inspector-close {
+	display: none;
+}
+
+/* ---------- عرض متوسط: پالت کنار بوم ---------- */
+
+@container (min-width: 720px) {
+
+	.rk-blayout--with-palette {
+		grid-template-columns: var(--rk-blayout-palette-width) 1fr;
+	}
+}
+
+/* ---------- عرض بزرگ: هر سه ستون کنار هم ---------- */
+
+@container (min-width: 1040px) {
+
+	/*
+	 * ترتیب این دو مهم است و جای `:not()` را می‌گیرد: هر دو ویژه‌بودن
+	 * یکسان دارند، پس وقتی پالت هم هست، قاعدهٔ دوم غالب می‌شود.
+	 */
+	.rk-blayout--with-inspector.is-inspector-open {
+		grid-template-columns: 1fr var(--rk-blayout-inspector-width);
+	}
+
+	.rk-blayout--with-palette.is-inspector-open {
+		grid-template-columns:
+			var(--rk-blayout-palette-width) 1fr
+			var(--rk-blayout-inspector-width);
+	}
+
+	.rk-blayout__inspector {
+		position: sticky;
+		top: var(--rk-blayout-sticky-top);
+		max-height: var(--rk-blayout-inspector-max-height);
+	}
+}
+
+/* ---------- عرض کم: بازرس روی بوم می‌نشیند ---------- */
+
+@container (max-width: 1039px) {
+
+	.rk-blayout.is-inspector-open .rk-blayout__inspector {
+		position: fixed;
+		inset-block: 0;
+		inset-inline-end: 0;
+		z-index: var(--rk-z-overlay);
+		width: min(var(--rk-blayout-inspector-width), 100%);
+		border-radius: var(--rk-radius-none);
+		box-shadow: var(--rk-shadow-lg);
+	}
+
+	.rk-blayout.is-inspector-open .rk-blayout__inspector-close {
+		display: inline-flex;
+	}
+}

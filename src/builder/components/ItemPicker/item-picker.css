@@ -1,0 +1,87 @@
+/**
+ * ItemPicker — شبکهٔ انتخاب آیتم
+ *
+ * کارت‌ها عمداً مربع‌اند و آیکون بالای نام می‌نشیند: چشم اول شکل را می‌گیرد و
+ * بعد نام را می‌خواند. همین ترتیب است که اسکن‌کردن شبکه را از خواندن فهرست
+ * سریع‌تر می‌کند.
+ */
+
+.rk-picker__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(var(--rk-picker-col), 1fr));
+	gap: var(--rk-space-1);
+	margin: var(--rk-space-2) var(--rk-space-0) var(--rk-space-0);
+	padding: var(--rk-space-0);
+	list-style: none;
+}
+
+.rk-picker__item {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rk-space-05);
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: var(--rk-picker-height);
+	padding: var(--rk-space-15) var(--rk-space-1);
+	font-family: var(--rk-font-family);
+	text-align: center;
+	cursor: pointer;
+	background-color: var(--rk-color-surface);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+	transition:
+		border-color var(--rk-duration-instant) var(--rk-easing),
+		background-color var(--rk-duration-instant) var(--rk-easing);
+}
+
+.rk-picker__glyph {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--rk-space-5);
+	height: var(--rk-space-5);
+	color: var(--rk-color-text-muted);
+	background-color: var(--rk-color-surface-sunken);
+	border-radius: var(--rk-radius-md);
+	transition: color var(--rk-duration-instant) var(--rk-easing);
+}
+
+.rk-picker__label {
+	font-size: var(--rk-font-size-sm);
+	font-weight: var(--rk-font-weight-medium);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text);
+}
+
+.rk-picker__note {
+	font-size: var(--rk-font-size-2xs);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-muted);
+}
+
+/* ---------- حالت‌ها ---------- */
+
+.rk-picker__item:hover {
+	background-color: var(--rk-color-surface-hover);
+	border-color: var(--rk-color-border-brand);
+}
+
+.rk-picker__item:hover .rk-picker__glyph {
+	color: var(--rk-color-text-brand);
+}
+
+/*
+ * آیتمی که از قبل اضافه شده حذف نمی‌شود، کم‌رنگ می‌شود. حذفش یعنی کاربر فکر
+ * کند آن ویجت اصلاً وجود ندارد.
+ */
+.rk-picker__item:disabled {
+	cursor: not-allowed;
+	background-color: var(--rk-color-surface-sunken);
+	border-color: var(--rk-color-border-subtle);
+}
+
+.rk-picker__item:disabled .rk-picker__label,
+.rk-picker__item:disabled .rk-picker__glyph {
+	color: var(--rk-color-text-disabled);
+}

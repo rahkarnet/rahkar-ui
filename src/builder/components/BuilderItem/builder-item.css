@@ -1,0 +1,152 @@
+/**
+ * BuilderItem — چیپ ویجت روی بوم
+ *
+ * دکمه‌های عملیات تا وقتی موس روی آیتم نرفته یا فوکوس داخلش نیست، کم‌رنگ‌اند
+ * نه ناپیدا. ناپیدا کردنشان یعنی کاربر باید حدس بزند که وجود دارند؛ ولی
+ * پررنگ‌بودن دائمی‌شان هم بومی می‌سازد که پر از دکمه است و خود ویجت‌ها در آن
+ * گم می‌شوند.
+ *
+ * روی دستگاه لمسی که `hover` ندارد، قاعدهٔ انتهای فایل همیشه پررنگشان می‌کند.
+ */
+
+.rk-bitem {
+	display: flex;
+	align-items: center;
+	gap: var(--rk-space-1);
+	min-height: var(--rk-control-height-lg);
+	padding: var(--rk-space-05) var(--rk-space-1);
+	background-color: var(--rk-color-surface-raised);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-md);
+	box-shadow: var(--rk-shadow-xs);
+	transition:
+		border-color var(--rk-duration-instant) var(--rk-easing),
+		box-shadow var(--rk-duration-instant) var(--rk-easing);
+}
+
+.rk-bitem--compact {
+	min-height: var(--rk-control-height-sm);
+}
+
+/* ---------- دستگیره ---------- */
+
+.rk-bitem__grip {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	align-self: stretch;
+	padding-inline: var(--rk-space-025);
+	color: var(--rk-color-text-disabled);
+	cursor: grab;
+	touch-action: none;
+	background: none;
+	border: 0;
+}
+
+.rk-bitem__grip:active {
+	cursor: grabbing;
+}
+
+/* ---------- بدنه ---------- */
+
+.rk-bitem__main {
+	display: flex;
+	flex: 1 1 auto;
+	gap: var(--rk-space-1);
+	align-items: center;
+	min-width: 0;
+	padding: var(--rk-space-0);
+	font-family: var(--rk-font-family);
+	text-align: start;
+	background: none;
+	border: 0;
+}
+
+/* بدنه فقط وقتی دکمه است، نشانگر دست می‌گیرد */
+button.rk-bitem__main {
+	cursor: pointer;
+}
+
+.rk-bitem__icon {
+	flex: 0 0 auto;
+	color: var(--rk-color-text-muted);
+}
+
+.rk-bitem__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.rk-bitem__label {
+	overflow: hidden;
+	font-size: var(--rk-font-size-sm);
+	font-weight: var(--rk-font-weight-medium);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rk-bitem__description {
+	overflow: hidden;
+	font-size: var(--rk-font-size-2xs);
+	line-height: var(--rk-line-height-tight);
+	color: var(--rk-color-text-muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rk-bitem__hidden-glyph {
+	flex: 0 0 auto;
+	color: var(--rk-color-warning);
+}
+
+/* ---------- عملیات ---------- */
+
+.rk-bitem__actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: var(--rk-space-025);
+	align-items: center;
+	opacity: 0.35;
+	transition: opacity var(--rk-duration-fast) var(--rk-easing);
+}
+
+.rk-bitem:hover .rk-bitem__actions,
+.rk-bitem:focus-within .rk-bitem__actions {
+	opacity: 1;
+}
+
+/* ---------- حالت‌ها ---------- */
+
+.rk-bitem:hover {
+	border-color: var(--rk-color-border-strong);
+}
+
+.rk-bitem.is-selected {
+	border-color: var(--rk-color-border-brand);
+	box-shadow: var(--rk-shadow-focus);
+}
+
+/* ویجت خاموش: دیده می‌شود ولی رندر نمی‌شود — پس کم‌رنگ، نه حذف */
+.rk-bitem.is-hidden .rk-bitem__label,
+.rk-bitem.is-hidden .rk-bitem__icon {
+	color: var(--rk-color-text-disabled);
+}
+
+.rk-bitem.is-hidden {
+	background-color: var(--rk-color-surface-sunken);
+}
+
+/*
+ * دستگاه لمسی `hover` ندارد. بدون این، دکمه‌های عملیات روی موبایل همیشه
+ * کم‌رنگ می‌مانند و کاربر فکر می‌کند غیرفعال‌اند.
+ */
+@media (hover: none) {
+
+	.rk-bitem__actions {
+		opacity: 1;
+	}
+}

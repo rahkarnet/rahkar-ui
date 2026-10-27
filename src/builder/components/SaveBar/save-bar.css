@@ -1,0 +1,100 @@
+/**
+ * SaveBar — نوار ذخیرهٔ چسبان
+ *
+ * به پایین می‌چسبد، نه به بالا: نگاه کاربر بعد از چیدن بوم پایین است، و
+ * نوار بالا با نوار مدیریت وردپرس رقابت می‌کند.
+ *
+ * `position: sticky` و نه `fixed`: نوار باید به عرض بوم بچسبد نه به عرض
+ * پنجره، وگرنه روی منوی مدیریت وردپرس می‌افتد.
+ */
+
+.rk-savebar {
+	position: sticky;
+	bottom: var(--rk-space-0);
+	z-index: var(--rk-z-sticky);
+	display: flex;
+	gap: var(--rk-space-15);
+	align-items: center;
+	margin-block-start: var(--rk-space-2);
+	padding: var(--rk-space-1) var(--rk-space-15);
+	background-color: var(--rk-color-surface-raised);
+	border: var(--rk-border-width) solid var(--rk-color-border);
+	border-radius: var(--rk-radius-lg);
+	box-shadow: var(--rk-shadow-md);
+}
+
+.rk-savebar__state {
+	display: flex;
+	flex: 1 1 auto;
+	gap: var(--rk-space-2);
+	align-items: center;
+	min-width: 0;
+	font-size: var(--rk-font-size-sm);
+	line-height: var(--rk-line-height-tight);
+}
+
+.rk-savebar__actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: var(--rk-space-1);
+	align-items: center;
+}
+
+/* ---------- نشان ذخیره‌نشده ---------- */
+
+.rk-savebar__dirty {
+	display: inline-flex;
+	gap: var(--rk-space-05);
+	align-items: center;
+	color: var(--rk-color-warning);
+}
+
+/*
+ * نقطه تنها نشانه نیست — متن «تغییر ذخیره‌نشده» همیشه کنارش است. نشانهٔ
+ * صرفاً رنگی برای کسی که رنگ را نمی‌بیند، هیچ نشانه‌ای نیست.
+ */
+.rk-savebar__dot {
+	width: var(--rk-space-1);
+	height: var(--rk-space-1);
+	background-color: currentcolor;
+	border-radius: var(--rk-radius-full);
+}
+
+/* ---------- پیام وضعیت ---------- */
+
+.rk-savebar__status {
+	display: inline-flex;
+	gap: var(--rk-space-05);
+	align-items: center;
+	overflow: hidden;
+	color: var(--rk-color-text-muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rk-savebar__status--success {
+	color: var(--rk-color-success);
+}
+
+.rk-savebar__status--error {
+	color: var(--rk-color-error);
+}
+
+/* حاشیهٔ بالایی وقتی تغییر ذخیره‌نشده هست — نوار باید به چشم بیاید */
+.rk-savebar.is-dirty {
+	border-color: var(--rk-color-warning-border);
+}
+
+/* ---------- عرض کم ---------- */
+
+@media (max-width: 600px) {
+
+	.rk-savebar {
+		flex-wrap: wrap;
+	}
+
+	.rk-savebar__actions {
+		flex: 1 1 100%;
+		justify-content: flex-end;
+	}
+}

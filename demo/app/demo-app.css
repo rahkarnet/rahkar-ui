@@ -1,0 +1,47 @@
+/**
+ * استایل‌های مخصوص صفحهٔ نمایشیِ بوم.
+ *
+ * فقط چیزهایی که مال خودِ دمو هستند — چیدمان ناحیه‌ها داخل یک سطر، فهرست
+ * رویدادها. هیچ‌کدام جزو دیزاین سیستم نیستند و نباید بشوند: اینکه سطر
+ * سربرگ سه ناحیه دارد، تصمیم مصرف‌کننده است نه کامپوننت.
+ */
+
+@import "../../src/styles/index.css";
+@import "../../src/builder/builder.css";
+
+body {
+	margin: 0;
+	padding: var(--rk-space-3);
+	background-color: var(--rk-color-surface-sunken);
+}
+
+/* سه ناحیهٔ یک سطر، کنار هم */
+.demo-app__zones {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--rk-space-15);
+}
+
+@media (max-width: 782px) {
+
+	.demo-app__zones {
+		grid-template-columns: 1fr;
+	}
+}
+
+.demo-app__hint {
+	margin-block: var(--rk-space-1) var(--rk-space-0);
+	font-size: var(--rk-font-size-xs);
+	line-height: var(--rk-line-height-normal);
+	color: var(--rk-color-text-muted);
+}
+
+.demo-app__log {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rk-space-05);
+	align-items: flex-start;
+	margin: var(--rk-space-0);
+	padding: var(--rk-space-0);
+	list-style: none;
+}

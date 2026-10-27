@@ -1,0 +1,14 @@
+/**
+ * نقطهٔ ورود استایل‌های لایهٔ بیلدر.
+ *
+ * توکن‌ها اینجا import نمی‌شوند. `index.css` همیشه پیش از این فایل لود
+ * می‌شود — بارگذارندهٔ PHP وابستگی را همین‌طور اعلام می‌کند — پس دوباره
+ * آوردنشان فقط حجم اضافه است.
+ */
+
+@import "../builder/components/SortableZone/sortable-zone.css";
+@import "../builder/components/BuilderItem/builder-item.css";
+@import "../builder/components/BuilderRow/builder-row.css";
+@import "../builder/components/BuilderLayout/builder-layout.css";
+@import "../builder/components/SaveBar/save-bar.css";
+@import "../builder/components/ItemPicker/item-picker.css";
